@@ -75,7 +75,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   let base;
   try { base = await loadStatic(request, env); } catch (e) { return json({ reviews: [] }, 60); }
-  if (!env.GOOGLE_PLACES_API_KEY) { delete base._note; base.source = 'static'; return json(base); }
+  if (!env.GOOGLE_PLACES_API_KEY) { delete base._note; base.source = 'static'; base.reason = 'no-key'; return json(base); }
 
   try {
     const data = merge(base, await loadGoogle(env));
@@ -86,6 +86,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   } catch (err) {
     console.error('reviews', err && err.message);
     delete base._note; base.source = 'static';
+    base.reason = 'google-error ' + String((err && err.message) || '').slice(0, 12); // π.χ. «places 403:», χωρίς λεπτομέρειες
     return json(base, 300);
   }
 }
