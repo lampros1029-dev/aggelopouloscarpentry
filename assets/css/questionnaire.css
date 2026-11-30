@@ -1,0 +1,323 @@
+/* ===== Ερωτηματολόγιο έργου (DRAFT) · /ερωτηματολόγιο/ · scoped: .qz-* (+ κοινό footer της σελίδας) ===== */
+.qz-page{
+  --qz-ink:#1d1710;--qz-dark:#2c2418;--qz-accent:#5D4E37;--qz-accent-h:#4a3e2b;--qz-gold:#c9a46a;--qz-gold-ink:#8a6a35;
+  --qz-muted:#6b6257;--qz-line:#e4dbcd;--qz-line-2:#d5c8b4;--qz-bg:#f6f2ec;--qz-sel:#faf4ea;--qz-err:#a4161a;--qz-err-bg:#fdf1f0;
+  margin:0;background:var(--qz-bg);color:var(--qz-ink);font-size:16px;line-height:1.6;
+}
+.qz-page *,.qz-page *::before,.qz-page *::after{box-sizing:border-box}
+.qz-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.qz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qz-wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:600px){.qz-wrap{padding:0 24px}}
+
+/* ---------- Hero ---------- */
+.qz-hero{background:linear-gradient(180deg,#2c2418 0%,#3a2f1f 100%);color:#f3ede3;padding:36px 0 92px}
+.qz-hero__eyebrow{margin:0 0 10px;color:var(--qz-gold);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.qz-hero h1{margin:0 0 12px;max-width:20ch;font-size:clamp(30px,6.6vw,48px);line-height:1.1;font-weight:800;color:#fff}
+.qz-hero__lead{margin:0;max-width:58ch;font-size:clamp(15.5px,2.1vw,18px);line-height:1.6;color:rgba(243,237,227,.86)}
+@media (min-width:900px){.qz-hero{padding:56px 0 112px}}
+
+/* ---------- Διάταξη ---------- */
+.qz-layout{position:relative;margin-top:-64px;padding-bottom:56px;display:grid;gap:20px;align-items:start}
+@media (min-width:1024px){.qz-layout{grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin-top:-80px}}
+.qz-card{min-width:0;min-height:620px;background:#fff;border:1px solid rgba(93,78,55,.12);border-radius:20px;padding:22px 18px 22px;
+  box-shadow:0 1px 2px rgba(44,36,24,.05),0 22px 50px -24px rgba(44,36,24,.32)}
+@media (min-width:600px){.qz-card{padding:32px 34px 30px}}
+@media (min-width:1024px){.qz-card{padding:40px 48px 36px}}
+@media (max-width:379px){.qz-card{padding:20px 14px 20px}}
+.qz-card:has(.qz-sent:not([hidden])){min-height:0}
+
+/* ---------- Πρόοδος ---------- */
+.qz-prog{margin:0 0 26px}
+.qz-prog[hidden]{display:none}
+.qz-prog__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 9px;font-size:13.5px}
+.qz-prog__count{font-weight:800;color:var(--qz-accent)}
+.qz-prog__sec{color:var(--qz-muted);text-align:right}
+.qz-prog__track{height:6px;border-radius:99px;background:#efe7da;overflow:hidden}
+.qz-prog__track span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--qz-gold),#b48a4c);border-radius:inherit;transform-origin:left center;transform:scaleX(0);transition:transform .35s ease}
+
+/* ---------- Ειδοποίηση επαναφοράς ---------- */
+.qz-restore{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 20px;padding:12px 14px;border:1px solid #ecdcc0;border-radius:12px;background:var(--qz-sel);font-size:14.5px}
+.qz-restore[hidden]{display:none}
+.qz-linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--qz-accent);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.qz-linkbtn:hover{color:var(--qz-ink)}
+
+/* ---------- Βήμα ---------- */
+.qz-step[hidden]{display:none}
+.qz-step.is-in{animation:qzIn .28s ease-out}
+@keyframes qzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qz-step__h{margin:0 0 8px;font-size:clamp(24px,5vw,32px);line-height:1.16;font-weight:800;color:var(--qz-ink);scroll-margin-top:calc(var(--nav-h,58px) + 16px)}
+.qz-step__h:focus{outline:none}
+.qz-step__intro{margin:0 0 28px;max-width:60ch;color:var(--qz-muted);font-size:15.5px}
+.qz-step__foot{margin:-6px 0 8px;font-size:14px;color:var(--qz-muted)}
+.qz-badge{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 10px;border-radius:99px;background:#f1eadf;color:var(--qz-gold-ink);font-size:12.5px;font-weight:800;letter-spacing:.02em}
+
+/* ---------- Ερώτηση ---------- */
+.qz-q{margin:0 0 30px;padding:0;border:0;min-width:0}
+.qz-q[hidden]{display:none}
+.qz-legend{display:block;margin:0 0 12px;padding:0;font-size:16.5px;line-height:1.35;font-weight:750;color:var(--qz-ink)}
+fieldset.qz-q > legend.qz-legend{float:left;width:100%}
+fieldset.qz-q > legend + *{clear:both}
+.qz-help{margin:-6px 0 12px;font-size:14.5px;line-height:1.5;color:var(--qz-muted)}
+.qz-req{color:var(--qz-err)}
+.qz-sublabel{display:block;margin:0 0 6px;font-size:14px;font-weight:650;color:#3d3326}
+.qz-err{margin:10px 0 0;font-size:14.5px;font-weight:650;color:var(--qz-err)}
+.qz-err[hidden]{display:none}
+.qz-note{margin:10px 0 0;font-size:13.5px;color:var(--qz-muted)}
+
+/* ---------- Επιλογές (κάρτες + chips) ---------- */
+.qz-opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qz-in{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.qz-opt__box{position:relative;display:flex;border:1.5px solid var(--qz-line);background:#fff;color:var(--qz-ink);transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease,color .15s ease}
+.qz-opt:hover .qz-opt__box{border-color:var(--qz-line-2)}
+.qz-in:focus-visible + .qz-opt__box{outline:3px solid var(--qz-gold);outline-offset:2px}
+.qz-opt__txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.qz-opt__l{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+.qz-opt__d{font-size:13px;line-height:1.35;color:var(--qz-muted);font-weight:500}
+.qz-opt__tick{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1.5px solid var(--qz-line-2);border-radius:50%;background:#fff;color:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.qz-opt__tick.is-box{border-radius:6px}
+.qz-opt__tick svg{width:13px;height:13px;stroke-width:3}
+.qz-in:checked + .qz-opt__box .qz-opt__tick{background:var(--qz-gold);border-color:var(--qz-gold);color:#22190f}
+
+/* κάρτες */
+.qz-opts--cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.qz-opts--cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.qz-optw{position:relative;min-width:0}
+.qz-opts--cards .qz-optw,.qz-opts--cards .qz-opt{height:100%}
+/* Κάθε κάρτα έχει εικονίδιο ή δείγμα: πάνω σειρά = εικονίδιο (αριστερά) + «i» (δεξιά), το κείμενο από κάτω πιάνει όλο το πλάτος. */
+.qz-opts--cards .qz-opt__box{height:100%;min-height:96px;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:14px}
+.qz-opts--cards .qz-opt__l{font-size:15.5px;line-height:1.25;font-weight:750}
+.qz-opts--cards .qz-opt__txt{align-self:stretch}
+/* tick ως σήμα στη γωνία του εικονιδίου· εμφανίζεται όταν επιλεγεί */
+.qz-opts--cards .qz-opt__tick{position:absolute;top:6px;left:44px;box-shadow:0 0 0 2px #fff;opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease,background-color .15s ease}
+.qz-opts--cards .qz-in:checked + .qz-opt__box .qz-opt__tick{opacity:1;transform:none;box-shadow:0 0 0 2px var(--qz-sel)}
+.qz-opt__ico{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:#f4ede2;color:var(--qz-accent);transition:background-color .15s ease,color .15s ease}
+.qz-opt__ico svg{width:26px;height:26px}
+.qz-in:checked + .qz-opt__box{border-color:var(--qz-accent);background:var(--qz-sel);box-shadow:inset 0 0 0 1px var(--qz-accent)}
+.qz-in:checked + .qz-opt__box .qz-opt__ico{background:var(--qz-dark);color:var(--qz-gold)}
+.qz-opt--dk .qz-opt__box{border-style:dashed}
+.qz-opt--dk .qz-in:checked + .qz-opt__box{border-style:solid}
+
+/* δείγματα φινιρίσματος (ενδεικτικά, μόνο οπτικά) */
+.qz-sw{display:block;width:42px;height:42px;border-radius:11px;border:1px solid rgba(44,36,24,.12)}
+.qz-sw--matt{background:#e9e4dc}
+.qz-sw--gloss{background:linear-gradient(135deg,#fff 0%,#f1ede7 38%,#d9d3ca 39%,#efebe5 100%)}
+.qz-sw--veneer{background:repeating-linear-gradient(100deg,#b98c5e 0 3px,#a87a4c 3px 5px,#c49a6c 5px 9px)}
+.qz-sw--melamine{background:#d9cfc1}
+.qz-sw--acrylic{background:linear-gradient(160deg,#5c6670 0%,#38414a 55%,#2a3138 100%)}
+.qz-sw--laminate{background:repeating-linear-gradient(90deg,#c8b8a0 0 6px,#bcab91 6px 8px)}
+.qz-sw--compact{background:linear-gradient(180deg,#3a3a3a 0 70%,#222 70%)}
+.qz-sw--stone{background:radial-gradient(circle at 30% 30%,#fff 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#d8d6d2 0 9%,transparent 10%),#ecebe8}
+.qz-sw--wood{background:repeating-linear-gradient(0deg,#9a6a3a 0 4px,#8a5c30 4px 6px,#a8774a 6px 10px)}
+
+/* chips */
+.qz-opts--chips{display:flex;flex-wrap:wrap;gap:8px}
+.qz-opts--chips .qz-optw{display:inline-flex;max-width:100%}
+.qz-opts--chips .qz-opt{max-width:100%;flex:1 1 auto}
+.qz-opts--chips .qz-opt__tick{order:-1}
+.qz-opts--chips .has-info .qz-opt__box{padding-right:44px}
+.qz-opts--chips .qz-opt__box{align-items:center;gap:9px;min-height:44px;padding:9px 16px 9px 12px;border-radius:999px;font-size:15px;line-height:1.3;font-weight:600}
+.qz-opts--chips .qz-in:checked + .qz-opt__box{border-color:var(--qz-dark);background:var(--qz-dark);color:#fff;box-shadow:none}
+.qz-opts--chips .qz-in:checked + .qz-opt__box .qz-opt__tick{border-color:var(--qz-gold)}
+.qz-q.is-err .qz-opt__box{border-color:rgba(164,22,26,.5)}
+
+/* ---------- «i»: επεξήγηση επιλογής (44×44 περιοχή αφής, μικρός κύκλος) ---------- */
+.qz-info{position:absolute;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--qz-muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qz-info svg{width:22px;height:22px;stroke-width:1.8;border-radius:50%;background:rgba(255,255,255,.9);transition:color .15s ease,background-color .15s ease}
+.qz-info:hover,.qz-info[aria-expanded="true"]{color:var(--qz-accent)}
+.qz-info:hover svg,.qz-info[aria-expanded="true"] svg{background:#f1e8da}
+.qz-info:focus-visible{outline:3px solid var(--qz-gold);outline-offset:-3px}
+.qz-opts--cards .qz-info{top:4px;right:4px}
+.qz-opts--chips .qz-info{top:0;right:0;height:100%;min-height:44px;width:42px;border-radius:0 999px 999px 0}
+.qz-opts--chips .qz-info svg{width:20px;height:20px}
+.qz-opts--chips .qz-optw:has(.qz-in:checked) .qz-info{color:rgba(243,237,227,.8)}
+.qz-opts--chips .qz-optw:has(.qz-in:checked) .qz-info svg{background:transparent}
+.qz-opts--chips .qz-optw:has(.qz-in:checked) .qz-info:hover{color:#fff}
+.qz-info--q{position:relative;vertical-align:middle;margin:-12px -10px -10px -4px}
+.qz-info--q svg{width:20px;height:20px}
+
+/* popover: κοινό για όλες τις επιλογές· top layer, άρα καμία μετατόπιση της σελίδας */
+.qz-pop{position:fixed;inset:auto;margin:0;padding:0;border:0;background:transparent;color:var(--qz-ink);overflow:visible;max-width:none;max-height:none;width:auto;height:auto}
+.qz-pop:focus{outline:none}
+.qz-pop.is-fallback{z-index:2000}
+.qz-pop::backdrop{background:transparent}
+.qz-pop__in{position:relative;box-sizing:border-box;width:min(340px,calc(100vw - 24px));padding:16px 18px 12px;border:1px solid rgba(93,78,55,.18);border-radius:14px;background:#fff;box-shadow:0 20px 48px -14px rgba(29,23,16,.38),0 2px 6px rgba(29,23,16,.08);font-size:15px;line-height:1.55}
+.qz-pop__grip{display:none}
+.qz-pop__t{margin:0 0 6px;font-weight:800;font-size:15.5px;line-height:1.3;color:var(--qz-ink)}
+.qz-pop__d{margin:0 0 6px;color:#3d3326}
+.qz-pop__x{display:block;min-height:44px;margin:4px 0 0 auto;padding:0 16px;border:1.5px solid var(--qz-line-2);border-radius:999px;background:#fff;color:var(--qz-accent);font:inherit;font-size:14.5px;font-weight:750;cursor:pointer}
+.qz-pop__x:hover{border-color:var(--qz-accent)}
+.qz-pop__x:focus-visible{outline:3px solid var(--qz-gold);outline-offset:2px}
+.qz-pop.is-sheet{left:0;right:0;bottom:0;top:auto;width:100%}
+.qz-pop.is-sheet::backdrop{background:rgba(29,23,16,.38)}
+.qz-pop.is-sheet .qz-pop__in{width:100%;max-height:72vh;overflow:auto;padding:10px 20px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;border-width:1px 0 0;font-size:16px;animation:qzSheet .22s ease-out}
+.qz-pop.is-sheet .qz-pop__grip{display:block;width:40px;height:4px;margin:0 auto 12px;border-radius:4px;background:#ddd3c4}
+.qz-pop.is-sheet .qz-pop__t{font-size:17px}
+.qz-pop.is-sheet .qz-pop__x{width:100%;margin-top:12px;min-height:48px;background:var(--qz-accent);border-color:var(--qz-accent);color:#fff}
+@keyframes qzSheet{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+
+/* ---------- Πεδία κειμένου ---------- */
+.qz-text{display:block;width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--qz-line-2);border-radius:12px;background:#fff;color:var(--qz-ink);font:inherit;font-size:16px;line-height:1.4;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s ease,box-shadow .15s ease}
+.qz-text::placeholder{color:#9a8f80}
+.qz-text:focus{border-color:var(--qz-accent);box-shadow:0 0 0 4px rgba(201,164,106,.3)}
+.qz-text[aria-invalid="true"]{border-color:var(--qz-err)}
+.qz-text--area{min-height:104px;resize:vertical}
+.qz-text--date{max-width:240px}
+.qz-other{margin-top:14px;max-width:520px}
+.qz-other[hidden]{display:none}
+.qz-q--text .qz-text{max-width:560px}
+.qz-dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;max-width:520px}
+.qz-unit{position:relative;display:block}
+.qz-unit .qz-text{padding-right:42px}
+.qz-unit__u{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--qz-muted);pointer-events:none}
+
+/* ---------- Φωτογραφίες ---------- */
+.qz-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.qz-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:20px;border:2px dashed var(--qz-line-2);border-radius:16px;background:#fdfbf7;color:var(--qz-accent);text-align:center;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.qz-drop svg{width:30px;height:30px;margin-bottom:4px}
+.qz-drop:hover,.qz-drop.is-over{border-color:var(--qz-accent);background:var(--qz-sel)}
+.qz-drop:has(.qz-file:focus-visible),.qz-upbtn:has(.qz-file:focus-visible){outline:3px solid var(--qz-gold);outline-offset:2px}
+.qz-drop__t{font-weight:800;font-size:16px}
+.qz-drop__s{font-size:13.5px;color:var(--qz-muted)}
+.qz-upbtn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border:1.5px solid var(--qz-line-2);border-radius:999px;background:#fff;color:var(--qz-accent);font-weight:700;cursor:pointer}
+.qz-upbtn:hover{border-color:var(--qz-accent)}
+.qz-upbtn svg{width:22px;height:22px}
+.qz-phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.qz-phgrid:empty{display:none}
+.qz-ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#efe8dd}
+.qz-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.qz-ph__x{position:absolute;top:4px;right:4px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(29,23,16,.78);color:#fff;font-size:19px;line-height:32px;cursor:pointer}
+.qz-ph__x:focus-visible{outline:3px solid var(--qz-gold);outline-offset:1px}
+.qz-phmeta{margin:8px 0 0;font-size:14px;color:var(--qz-muted)}
+.qz-phmeta:empty{display:none}
+
+/* ---------- Συγκατάθεση ---------- */
+.qz-consent{display:flex;align-items:flex-start;gap:12px;min-height:52px;padding:14px 16px;border:1.5px solid var(--qz-line);border-radius:14px;background:#fdfbf7;font-weight:650;cursor:pointer}
+.qz-consent input{flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:var(--qz-accent)}
+.qz-q.is-err .qz-consent{border-color:rgba(164,22,26,.5)}
+.qz-q--consent:has(+ .qz-q--consent-opt){margin-bottom:12px}
+.qz-q--consent-opt .qz-consent{font-weight:500;background:#fff;border-style:dashed;border-color:var(--qz-line-2)}
+
+/* ---------- Πλοήγηση ---------- */
+.qz-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding-top:22px;border-top:1px solid #eee5d8}
+.qz-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font:inherit;font-size:16px;font-weight:800;line-height:1.2;cursor:pointer;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .15s ease}
+.qz-btn svg{width:18px;height:18px;flex:0 0 auto}
+.qz-btn[hidden]{display:none}
+.qz-btn:focus-visible{outline:3px solid var(--qz-gold);outline-offset:2px}
+.qz-btn[disabled]{opacity:.6;cursor:progress}
+.qz-btn--primary{margin-left:auto;background:var(--qz-accent);color:#fff;padding:0 26px}
+.qz-btn--primary:hover{background:var(--qz-accent-h)}
+.qz-btn--primary.is-send svg{display:none}
+.qz-btn--ghost{background:#fff;border-color:var(--qz-line-2);color:var(--qz-dark);padding:0 18px 0 14px}
+.qz-btn--ghost:hover{border-color:var(--qz-accent)}
+.qz-btn--gold{background:var(--qz-gold);color:#22190f}
+.qz-btn--gold:hover{background:#d8b77f}
+@media (max-width:599px){
+  .qz-btn--primary{flex:1 1 0;min-width:0;padding:0 16px}
+  .qz-btn--gold{order:3;flex:1 1 100%}
+}
+@media (max-width:419px){
+  #qz-back{width:52px;padding:0}
+  .qz-back-t{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+.qz-skipwrap{margin:10px 0 0;text-align:center}
+.qz-skipwrap[hidden]{display:none}
+.qz-skipwrap .qz-linkbtn{font-weight:600;font-size:14.5px;color:var(--qz-muted);text-align:center;justify-content:center}
+
+/* ---------- Μηνύματα λάθους ---------- */
+.qz-errsum{margin:0 0 24px;padding:14px 16px;border:1.5px solid rgba(164,22,26,.32);border-radius:14px;background:var(--qz-err-bg);color:#7a0f12;scroll-margin-top:calc(var(--nav-h,58px) + 16px)}
+.qz-errsum[hidden]{display:none}
+.qz-errsum:focus{outline:none;box-shadow:0 0 0 3px rgba(164,22,26,.22)}
+.qz-errsum__t{margin:0 0 6px;font-weight:800}
+.qz-errsum ul{margin:0;padding-left:20px}
+.qz-errsum li{margin:2px 0}
+.qz-errsum a{color:inherit;font-weight:650;text-underline-offset:3px}
+.qz-fail:focus{outline:none}
+.qz-fail__box{margin:0 0 20px;padding:14px 16px;border:1.5px solid rgba(164,22,26,.32);border-radius:14px;background:var(--qz-err-bg);color:#7a0f12;font-weight:650;animation:qzIn .25s ease-out}
+.qz-fail__box a{color:inherit;font-weight:800;white-space:nowrap}
+
+/* ---------- Έλεγχος απαντήσεων ---------- */
+.qz-sumline{margin:0 0 16px;padding:16px 18px;border-radius:14px;background:var(--qz-dark);color:#f3ede3}
+.qz-sumline__t{margin:0 0 4px;color:var(--qz-gold);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.qz-sumline__v{margin:0;font-weight:650;line-height:1.5}
+.qz-rv{margin:0 0 12px;padding:14px 16px 16px;border:1px solid #ece3d6;border-radius:14px;background:#fffdf9}
+.qz-rv__h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+.qz-rv__h h3{margin:0;font-size:16.5px;line-height:1.3}
+.qz-rv__edit{flex:0 0 auto;min-height:44px;padding:0 16px;border:1.5px solid var(--qz-line-2);border-radius:999px;background:#fff;color:var(--qz-accent);font:inherit;font-size:14.5px;font-weight:750;cursor:pointer}
+.qz-rv__edit:hover{border-color:var(--qz-accent)}
+.qz-rv__edit:focus-visible{outline:3px solid var(--qz-gold);outline-offset:2px}
+.qz-rv dl{margin:0;display:grid;grid-template-columns:1fr;gap:0}
+.qz-rv dt{margin:10px 0 1px;font-size:13.5px;color:var(--qz-muted)}
+.qz-rv dd{margin:0;font-weight:650;overflow-wrap:anywhere;white-space:pre-line}
+@media (min-width:640px){
+  .qz-rv dl{grid-template-columns:minmax(150px,36%) 1fr;column-gap:16px}
+  .qz-rv dt{margin:0;padding:8px 0;border-top:1px solid #f1eadf}
+  .qz-rv dd{padding:8px 0;border-top:1px solid #f1eadf}
+  .qz-rv dt:first-of-type,.qz-rv dt:first-of-type + dd{border-top:0}
+}
+.qz-rv__empty{margin:4px 0 0;color:var(--qz-muted);font-size:14.5px}
+
+/* ---------- Επιτυχία ---------- */
+.qz-sent{text-align:center;padding:40px 8px 20px;animation:qzIn .3s ease-out}
+.qz-sent[hidden]{display:none}
+.qz-sent:focus{outline:none}
+.qz-sent__ico{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;background:rgba(46,125,50,.12);color:#2e7d32;display:flex;align-items:center;justify-content:center}
+.qz-sent__ico svg{width:36px;height:36px}
+.qz-sent h2{margin:0 0 10px;font-size:clamp(22px,4vw,28px);line-height:1.25}
+.qz-sent p{margin:0 auto 22px;max-width:440px;color:var(--qz-muted)}
+.qz-sent p a{color:var(--qz-accent);font-weight:800;white-space:nowrap}
+.qz-nojs{padding:8px 0}
+.qz-nojs a{color:var(--qz-accent);font-weight:700}
+
+/* ---------- Πλαϊνή στήλη ---------- */
+.qz-aside{display:grid;gap:14px;min-width:0}
+@media (min-width:1024px){.qz-aside{position:sticky;top:calc(var(--nav-h,58px) + 20px)}}
+.qz-acard{padding:20px 22px;border:1px solid rgba(93,78,55,.12);border-radius:18px;background:#fff}
+.qz-acard--soft{background:transparent;border-color:#e6dccd}
+.qz-acard__t{margin:0 0 10px;font-weight:800;font-size:16px}
+.qz-acard__tel{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--qz-gold);color:#22190f;font-weight:800;font-size:17px;text-decoration:none}
+.qz-acard__tel:hover{background:#d8b77f}
+.qz-acard__tel:focus-visible{outline:3px solid var(--qz-accent);outline-offset:2px}
+.qz-acard__tel svg{width:18px;height:18px}
+.qz-acard__info{margin:16px 0 0;font-size:14.5px}
+.qz-acard__info dt{font-weight:750;color:var(--qz-ink)}
+.qz-acard__info dd{margin:0 0 10px;color:var(--qz-muted)}
+.qz-next-steps{margin:0;padding:0;list-style:none;counter-reset:qz}
+.qz-next-steps li{position:relative;padding:0 0 12px 38px;font-size:14.5px;color:#3d3326;counter-increment:qz}
+.qz-next-steps li::before{content:counter(qz);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--qz-dark);color:var(--qz-gold);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+/* ---------- Κοινό footer (ίδιο με τη σελίδα επικοινωνίας) ---------- */
+.qz-page .footer{margin-top:0;background:linear-gradient(180deg,#3a2f1f 0%,#2c2418 100%);color:#fff;line-height:1.6}
+.qz-page .footer .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;align-items:start;padding:28px 22px}
+@media (max-width:900px){.qz-page .footer .wrap{grid-template-columns:1fr}}
+.qz-page .footer p,.qz-page .footer a{color:#fff}
+.qz-page .footer .brand{font-weight:900;font-size:22px;margin:6px 0 6px;letter-spacing:.2px}
+.qz-page .footer .muted{opacity:.85;line-height:1.6}
+.qz-page .footer .mini-nav{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:8px 14px;margin-top:6px}
+.qz-page .footer .mini-nav a{font-weight:600}
+.qz-page .footer .box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+.qz-page .footer .divider{height:1px;background:rgba(255,255,255,.12);margin:14px 0}
+.qz-page .footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding:14px 22px;text-align:center}
+.qz-page .footer .bottom .year{font-weight:700;opacity:.95}
+.qz-page .footer .bottom .tag{display:block;opacity:.85;margin-top:4px}
+.qz-page .footer .nav-box{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 22px rgba(0,0,0,.12) inset,0 1px 0 rgba(255,255,255,.08);border-radius:16px;padding:0}
+.qz-page .footer .nav-box .box-title{font-weight:900;letter-spacing:.2px;padding:12px 16px;background:rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.16)}
+.qz-page .footer .nav-box .mini-nav{padding:12px 16px 16px;gap:10px 18px}
+@media (min-width:901px){
+  .qz-page .footer .nav-box .mini-nav{grid-template-columns:repeat(3,minmax(120px,1fr))}
+  .qz-page .footer .nav-box .mini-nav a{position:relative;padding:6px 0 6px 18px;opacity:.92}
+  .qz-page .footer .nav-box .mini-nav a::before{content:"›";position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:.85}
+  .qz-page .footer .nav-box .mini-nav a:hover{opacity:1}
+}
+.qz-page .footer .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;max-width:100%;white-space:normal;margin-top:4px;border-radius:999px;padding:13px 18px;background:var(--qz-accent);color:#fff;font-weight:800;text-decoration:none}
+
+/* ---------- Μειωμένη κίνηση ---------- */
+/* Χωρίς σταθερή μπάρα κλήσης εδώ (το call-tracker.js σέβεται το data-no-callbar· αυτό είναι δίχτυ ασφαλείας). */
+.qz-page[data-no-callbar] .m-callbar{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .qz-pop.is-sheet .qz-pop__in{animation:none}
+  .qz-opts--cards .qz-opt__tick,.qz-info svg{transition:none}
+  .qz-step.is-in,.qz-sent,.qz-fail__box{animation:none}
+  .qz-prog__track span,.qz-opt__box,.qz-opt__tick,.qz-opt__ico,.qz-text,.qz-btn,.qz-drop{transition:none}
+}

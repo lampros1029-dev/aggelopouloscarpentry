@@ -1,0 +1,107 @@
+{
+  "_note": "Αξιολογήσεις Google της Aggelopoulos Carpentry Solutions (μόνο 5/5). Αντιγραφή από τη σελίδα Google Maps 2026-11-29. Το /api/reviews (functions/api/reviews.js) προσθέτει ζωντανά νέες 5/5 αξιολογήσεις και ενημερώνει βαθμό/πλήθος όταν υπάρχει GOOGLE_PLACES_API_KEY. Οι ημερομηνίες με approx=true είναι υπολογισμένες από το «πριν από …» του Google.",
+  "place": {
+    "name": "Aggelopoulos Carpentry Solutions",
+    "placeId": "ChIJB38y0E2joRQRynvneTCej_Y",
+    "rating": 5.0,
+    "count": 7,
+    "mapsUrl": "https://maps.google.com/?cid=17766592986040728522",
+    "reviewsUrl": "https://search.google.com/local/reviews?placeid=ChIJB38y0E2joRQRynvneTCej_Y",
+    "writeUrl": "https://search.google.com/local/writereview?placeid=ChIJB38y0E2joRQRynvneTCej_Y"
+  },
+  "reviews": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21kWU4xWmFObXhZVmpBNVgyc3plVnBVTTI5d1JtYxAB",
+      "name": "Artemios Kafouros",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjXrMXMMPMtihsEAqU8sGnqhMEskZnI6uYSJpfRkmsH_0L8f0-qj",
+      "profile": "https://www.google.com/maps/contrib/110836864181655359887/reviews",
+      "localGuide": true,
+      "rating": 5,
+      "date": "2026-10-29", "approx": true,
+      "text": "Εξαιρετική συνεργασία με τον Βασίλη! Πολύ καλός τεχνίτης, με προσοχή στη λεπτομέρεια, επαγγελματισμό και πραγματικό ενδιαφέρον για το τελικό αποτέλεσμα. Δίνει λύσεις, προσέχει την ποιότητα της κατασκευής και αντιμετωπίζει τη δουλειά του με υπευθυνότητα. Τον συστήνω ανεπιφύλακτα για κατασκευή και τοποθέτηση κουζίνας!",
+      "photos": [
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLcYeL5GfmnfoQqFo9peXQ7eR7zB8NUGsjJ1Z7Fdws3XGuULQI_PhIWvT-138hbkmyAFP3SSAeubg91GMSC4I1jUepEey6gfwfJqznyGz5bqhsfaafLXRnHsAe3OhtO18TtLMTu1Hwh5JIdM",
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLccna0UFKgXfvDmZBRa2PfR8bcN4kv0iTBcm2GHL7SrFEIoAk_qmkNyhGT5bYsgFOPJdmtAagMdandL4xzjVr-RWPYGS7ltAc5-lPKoPO_dAtntpID5ch5NY1oOny6ezXQi4fgMyeBFrcTg"
+      ]
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25KaVZVTnRRbEo1VFdOUFlWZDJOVnBuWWsxS1QyYxAB",
+      "name": "GEORGIOS-CHRISTOS RALLIS",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjUrrZK4Em2JTeSv3RrQ9Htwcc48T8NVa5eccCsO8ACSClxLqdVz",
+      "profile": "https://www.google.com/maps/contrib/110583495729556750407/reviews",
+      "localGuide": false,
+      "rating": 5,
+      "date": "2026-07-29", "approx": true,
+      "text": "Πρόσφατα μετακόμισα στην Αθήνα και συγκεκριμένα στο Περιστέρι. Στην προσπάθειά μου να επιπλωσω το σπίτι μου έψαχνα μια ποιοτική και όσο πιο δυνατόν οικονομική λύση. Η πρόταση που είχα ήταν για την συγκεκριμένη επιχείρηση από ντόπιους.Η πρώτη επαφή μου ήταν πολύ καλή και αμέσως κατάλαβα ότι μιλάω με ανθρώπους που είναι επαγγελματίες και κάνουν καλή δουλειά. Με σωστή καθοδήγηση ήρθαν στον χώρο μου μέτρησαν μου έδωσαν και παραπάνω λύσεις. Έτσι μέσα σε πολύ μικρό χρονικό διάστημα ήρθαν και τοποθέτησαν μια ντουλάπα με πέντε φύλλα γρήγορα και ποιοτικά. Η ξυλεία ήταν άριστη και απολύτως ανθεκτική και οι άνθρωποι ευγενεστατοι, ανταποκρίθηκαν αμεσότητα και έμεινα 100% ικανοποιημένος. Εάν θέλετε και σεις μια πόλη καλή λύση για έπιπλα και όχι μόνο μπορείτε να το ψάξετε το συγκεκριμένο κατάστημα στο Περιστέρι να επικοινωνήσετε με τους ανθρώπους να πείτε τι θέλετε και είμαι σίγουρος ότι θα έχετε ένα εξαιρετικό αποτέλεσμα. Στα επιπλέον θετικά είναι ότι εξυπηρετούν ολόκληρη την Αττική εκμεταλλευτείτε το και είμαι σίγουρος ότι δε θα χάσετε",
+      "photos": [
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLekTKXWdm4QGRX-YMGSxwiy2-YZ6oywwihn5HoGbFBwDNgs7R9Way2N_JlVM4AZsUd_RJtn7DTYfokYKFyfstUpYHUj0XGMKju23cosya8bQKmY-b5J1YnLqxp8Pwbh6iv4Kgr8fy5cYwIZ"
+      ]
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tWM1pIaFJabVZTT1dGeVpUSjNkVGt4VXpZeFJYYxAB",
+      "name": "Olga Kournouti",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKtUt_dHcLccpBssc-tHjYk-9ZcIjClIyjSSFEfFcbPWqRzRw",
+      "profile": "https://www.google.com/maps/contrib/118297092652385169598/reviews",
+      "localGuide": false,
+      "rating": 5,
+      "date": "2026-07-29", "approx": true,
+      "text": "Απλή λιτή και απέριττη έγινε η ντουλάπα και η παπουτσοθηκη.Και οποιο απρόβλεπτο πρόβλημα προέκυψε ο σωστός επαγγελματίας με τεράστια πείρα το έλυσε ...ευχαριστώ τον κύριο Βασίλη και τον γιο του...",
+      "photos": [
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLe33EHOUeIeP2ox869oE3MCg6tcQP1ZkCiSgL0Kp3KDqDEidC6yiMrr6NZLFTHkOXDXLnnxWyLEReo2VXAeHy4pyOKAxjGMTSa3ZPm6YFZCaPjStPMrS91l-sL3omfjF8Hhj3fjGbDYQg8",
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLcLc4vK5Nd76Cv827U2VXZw0O5oC8YawchrRuNkmQ-EALWeO04dQscFE7a8HVt0a-rJe93Qs49vWdOiDuwNARVhlkBmK4QPTKIGVwnmPTWxkhQm0UXHM32xhhL5IfeVWOooffdmysd9cxQ",
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLf5M8GzCWoHSTQcKbOdtN171nBLSFe8nKwnT3YtMmTKfP_dpONkX32V3VrfdZPkxh-Q1YptSRW4gxz9sUBM_xbXzkIeDxuKxOFC3q2QEu9UkJDNnG90SX3rOvlE4okERWhPVPVqvUU6dqtH"
+      ]
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21oNldFVlFXRWhhT1Y5YVkyRkRVSHBZUkVWaFkwRRAB",
+      "name": "Mkgt7axe",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjWfDzXPagpHyIxiXEu2at1eXU4vyLAAPLItH0ck3pz-XcgzeKo",
+      "profile": "https://www.google.com/maps/contrib/113938765954640455010/reviews",
+      "localGuide": false,
+      "rating": 5,
+      "date": "2025-11-29", "approx": true,
+      "text": "Οι ντουλάπες που έφτιαξαν είναι φτιαγμένες προσεγμένα, μοντέρνες και πολύ πρακτικές. Όλα είναι μελετημένα: τα ράφια, τα συρτάρια, οι κρεμάστρες - κάθε χώρος αξιοποιείται σωστά. Τα υλικά φαίνονται ποιοτικά και η κατασκευή είναι αρκετά γερή.\n\nΤο έπιπλο είναι κομψό και λειτουργικό . Οι πόρτες και τα συρτάρια ανοίγουν/ κλείνουν ομαλά, και το φινίρισμα δείχνει οτι το έχουν προσέξει και πλάσει κομμάτι κομμάτι με επαγγελματισμό.\n\nΠολύ καλή συνεργασία, άμεση εξυπηρέτηση και σοβαρότητα από την αρχή μέχρι το τέλος!",
+      "photos": [
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLdbCViV_2FUCKEciULTPhhksRSYvVchr9gQ1JnSJRUfZtjhpWrgLtqs8xsQiDY3oWoq8BvYfVvFjs_Q1KpB4LBkbNG7tCNeS8S1SybQvIkNScmZoCGbEi1iqoaQIp-LY9rbN2XlPp6QFbsM",
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLflneIuyL7q5Bqfu15N2weDFkDZ2Iz8FmHyy0v9pqv6AoFQyLiYdZ9lwqAJwpjEpYwNzMHDKbnffJoeea0N5QvHl84bKG6E1XkEDGTaOLQ45RT_qC9uhmqBnnLEejLQBQDW-xcKA71r5eHA"
+      ]
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUREc3BpZlZ3EAE",
+      "name": "Angeliki k",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocLui8ShXlYKKsTfymUNw1Lr-_0-LSFHlXJYjexjfj9WXutYaA",
+      "profile": "https://www.google.com/maps/contrib/104752613258160673033/reviews",
+      "localGuide": false,
+      "rating": 5,
+      "date": "2024-11-29", "approx": true,
+      "text": "Μείναμε πολύ ευχαριστημένοι από τις ντουλάπες που μας έφτιαξε! Ήταν πολύ συνεργάσιμος και εξυπηρετικός",
+      "photos": [
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLcXVtvYWpCX3jwU3No7blnoyNP16Z91P0OYBAlxkebXXXwBid2vV9c-X79LDb5hpe9b7xdTBa8i6zRj5wC56kiAYytZ0afTXVbwwbNh9APTheN7S5332F7Z6st97ep3QWQfkmomYg",
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLeVT5QocIbbTk4U6AckzIR88PCS2yKHUFX9SuPumrbJ4NhJURTH2Uu0A0GmYy_7COaUOmdMTDAJS_VAquWDCH2Nha8Ja-b6kyRkH2_vhBaKYy0gggQmieFfFvy5bM7VExPXQ0vf",
+        "https://lh3.googleusercontent.com/grass-cs/AABkmLdOsDcQITZ2Gk9_fo3yOwczs6rdJRPquA8_f63ZckfRx2HUprLUylb2Gfwp_Epunph0v8Kg3k5Yh5CtzR5GYf_h5fjbkPdtvOKOFOX7b7aw3yCfNFd6h6TwiVnzicaZCmCJ1TMv"
+      ]
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUM5ekx1TklnEAE",
+      "name": "Stefanos_K",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjVZ5ZvJuhLqDBFKp61oEL0FOI_9bdOwFwSLlXscP78K4LntXMsjvQ",
+      "profile": "https://www.google.com/maps/contrib/102834196946844544218/reviews",
+      "localGuide": true,
+      "rating": 5,
+      "date": "2024-11-29", "approx": true,
+      "text": "Άριστη εξυπηρέτηση!! Τον συνιστώ ανεπιφύλακτα",
+      "photos": []
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNmNmYzTTRRRRAB",
+      "name": "Myrto Giareni",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjUSyQKOO-w3Ho-MO2I_4YuIAl6LUCgzdFW8LnAWr7TdUPUZvQP_Ug",
+      "profile": "https://www.google.com/maps/contrib/110604294733078922264/reviews",
+      "localGuide": false,
+      "rating": 5,
+      "date": "2025-11-29", "approx": true,
+      "text": "",
+      "photos": []
+    }
+  ]
+}

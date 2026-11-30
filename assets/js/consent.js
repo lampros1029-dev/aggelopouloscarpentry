@@ -13,13 +13,13 @@
     title: 'We value your privacy', desc: 'We use cookies for analytics and advertising. You can change your choice anytime in ', descL: 'Cookie settings', descE: '.',
     accept: 'Accept all', reject: 'Reject all', settings: 'Customize', save: 'Save',
     nec: 'Necessary', necD: 'Required for the site to work.',
-    an: 'Analytics', anD: 'Visitor statistics.',
+    an: 'Analytics', anD: 'Visitor statistics (Google Analytics, Microsoft Clarity heatmaps and session recordings).',
     ad: 'Advertising', adD: 'Google Ads measurement.'
   } : {
     title: 'Σεβόμαστε το απόρρητό σας', desc: 'Χρησιμοποιούμε cookies για στατιστικά και διαφήμιση. Μπορείτε να αλλάξετε την επιλογή σας οποιαδήποτε στιγμή στις ', descL: 'Ρυθμίσεις cookies', descE: '.',
     accept: 'Αποδοχή όλων', reject: 'Απόρριψη', settings: 'Ρυθμίσεις', save: 'Αποθήκευση',
     nec: 'Απαραίτητα', necD: 'Για να λειτουργεί ο ιστότοπος.',
-    an: 'Στατιστικά', anD: 'Μέτρηση επισκεψιμότητας.',
+    an: 'Στατιστικά', anD: 'Μέτρηση επισκεψιμότητας (Google Analytics, Microsoft Clarity: χάρτες κλικ και καταγραφές πλοήγησης).',
     ad: 'Διαφήμιση', adD: 'Μέτρηση διαφημίσεων Google.'
   };
 

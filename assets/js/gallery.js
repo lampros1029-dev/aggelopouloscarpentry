@@ -12,19 +12,27 @@
 
   var images=[];
 
+  /* Ελαφριές εκδοχές (tools/make_variants.py): μικρογραφία στο grid, μεγάλη μόνο στο lightbox.
+     X-1024.webp (νέα έργα) -> X-640.webp / X-1600.webp · X.jpg|png|webp -> X-t480.webp / X-f1600.webp */
+  var SIZED=/-(?:1024|1600)\.(?:webp|jpg)$/i, ANY=/\.(?:jpe?g|png|webp)$/i;
+  function thumbOf(u){ return SIZED.test(u) ? u.replace(SIZED,'-640.webp') : u.replace(ANY,'-t480.webp'); }
+  function fullOf(u){ return SIZED.test(u) ? u.replace(SIZED,'-1600.webp') : u.replace(ANY,'-f1600.webp'); }
+
   var caps=[];
   function addCard(idx,url,isNew,capT){
     var li=document.createElement('div');
     li.className='g-item loaded'+(isNew===true?' is-new':''); li.setAttribute('role','button'); li.setAttribute('tabindex','0');
     li.dataset.idx=images.length;
     capT=capT||((window.AGGLO_CAP_FALLBACK||'Φωτογραφία έργου')+' #'+idx);
-    var img=document.createElement('div'); img.className='img'; img.style.backgroundImage='url("'+url+'")';
-    img.setAttribute('role','img'); img.setAttribute('aria-label',capT); li.setAttribute('aria-label','Μεγέθυνση: '+capT);
+    var img=document.createElement('img'); img.className='img'; img.src=thumbOf(url); img.alt=capT;
+    img.loading='lazy'; img.decoding='async'; img.width=480; img.height=360;
+    img.onerror=function(){ img.onerror=null; img.src=url; };  /* αν λείπει η μικρογραφία, το πρωτότυπο */
+    li.setAttribute('aria-label','Μεγέθυνση: '+capT);
     var cap=document.createElement('div'); cap.className='cap'; cap.setAttribute('aria-hidden','true'); cap.textContent=capT;
     li.appendChild(img); li.appendChild(cap);
-    if(isNew===true){ var b=document.createElement('span'); b.className='new'; b.textContent='ΝΕΟ'; li.appendChild(b); }
+    if(isNew===true){ var b=document.createElement('span'); b.className='new'; b.textContent='ΝΕΟ'; b.setAttribute('aria-hidden','true'); li.appendChild(b); }
     grid.appendChild(li);
-    images.push(url); caps.push(capT);
+    images.push(fullOf(url)); caps.push(capT);
   }
 
   var pending=0;
@@ -139,8 +147,49 @@
   grid.addEventListener('click',function(e){
     var el=e.target.closest('.g-item'); if(!el) return; open(+el.dataset.idx);
   });
+  /* Λωρίδα «Δουλειές μας» κάτω από το hero: ανοίγει το ίδιο lightbox στη σωστή φωτογραφία */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-g-open]'); if(!b||!images.length) return;
+    e.preventDefault(); open(Math.min(+b.getAttribute('data-g-open')||0, images.length-1));
+  });
   grid.addEventListener('keydown',function(e){
     var el=e.target.closest('.g-item'); if(!el) return;
     if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(+el.dataset.idx); }
+  });
+})();
+
+/* «Όλες οι φωτογραφίες ↓» (a[data-slow-scroll]): αντί για άμεσο άλμα, ήρεμη κύλιση ~1,5–2,6 s ως τη gallery,
+   ώστε ο επισκέπτης να δει τι υπάρχει ενδιάμεσα. Ο στόχος ξαναμετριέται σε κάθε frame (οι ενότητες με
+   content-visibility αλλάζουν ύψος όταν σχεδιαστούν). Σταματά αν ο χρήστης κάνει scroll ο ίδιος. */
+(function(){
+  function headerH(){ var h=document.querySelector('.sn'); return h ? h.getBoundingClientRect().height : 0; }
+  function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  function jump(y){ try{ window.scrollTo({top:y,behavior:'instant'}); }catch(_){ window.scrollTo(0,y); } }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-slow-scroll]'); if(!a) return;
+    var id=decodeURIComponent((a.getAttribute('href')||'').replace(/^#/,''));
+    var el=id&&document.getElementById(id); if(!el) return;
+    e.preventDefault();
+    var box=el.closest('section')||el;
+    function target(){ return Math.max(0, box.getBoundingClientRect().top + window.pageYOffset - headerH() - 12); }
+    // Οι ενότητες με content-visibility:auto έχουν «εκτιμώμενο» ύψος μέχρι να σχεδιαστούν, οπότε ο στόχος θα άλλαζε
+    // στη διαδρομή (άλματα). Τις σχεδιάζουμε όλες πριν ξεκινήσει η κύλιση (html.cv-off, site.css) και ο στόχος μένει σταθερός.
+    var root=document.documentElement; root.classList.add('cv-off','is-autoscroll'); void root.offsetHeight;
+    if(window.ScrollTrigger&&ScrollTrigger.refresh) try{ ScrollTrigger.refresh(); }catch(_){}
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ jump(target()); root.classList.remove('cv-off','is-autoscroll'); return; }
+    var start=window.pageYOffset, dur=Math.max(1500, Math.min(2600, Math.abs(target()-start)*0.32)), t0=null, stop=false;
+    function cancel(){ stop=true; }
+    var evs=['wheel','touchstart','keydown','mousedown'];
+    evs.forEach(function(t){ window.addEventListener(t,cancel,{passive:true}); });
+    function done(){ evs.forEach(function(t){ window.removeEventListener(t,cancel); }); root.classList.remove('cv-off','is-autoscroll'); }
+    requestAnimationFrame(function step(ts){
+      if(stop){ done(); return; }
+      if(t0===null) t0=ts;
+      var p=Math.min(1,(ts-t0)/dur);
+      jump(start+(target()-start)*ease(p));
+      if(p<1) requestAnimationFrame(step);
+      else { done(); try{ history.replaceState(null,'','#'+id); }catch(_){} }
+    });
   });
 })();

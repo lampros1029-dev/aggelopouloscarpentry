@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="el">
+<head>
 <!-- Aggelopoulos – Έπιπλα Κουζίνας (Πριν / Μετά + dynamic gallery) – mobile BA fix + footer spacing -->
 <meta charset="utf-8">
 <title>Έπιπλα Κουζίνας στο Περιστέρι — Μελέτη &amp; Τοποθέτηση</title>
@@ -8,7 +11,7 @@
 <meta property="og:locale" content="el_GR">
 <meta property="og:site_name" content="Aggelopoulos Carpentry Solutions">
 <meta property="og:title" content="Έπιπλα Κουζίνας στο Περιστέρι — Μελέτη &amp; Τοποθέτηση">
-<meta property="og:description" content="Λευκή High Gloss κουζίνα χωρίς χερούλια (Gola) σε διάταξη Γ, και gallery με κουζίνες κατά παραγγελία.">
+<meta property="og:description" content="Λευκή High Gloss κουζίνα χωρίς χερούλια (Gola) σε διάταξη Γ, και φωτογραφίες από κουζίνες κατά παραγγελία.">
 <meta property="og:url" content="https://aggelopouloscarpentry.com/%CE%AD%CF%80%CE%B9%CF%80%CE%BB%CE%B1-%CE%BA%CE%BF%CF%85%CE%B6%CE%AF%CE%BD%CE%B1%CF%82/">
 <meta property="og:image" content="https://aggelopouloscarpentry.com/assets/kouzines/leuki-kouzina-gola/153427-1600.jpg">
 <meta property="og:image:width" content="1600">
@@ -30,7 +33,7 @@
   "name": "Aggelopoulos Carpentry",
   "url": "https://aggelopouloscarpentry.com/",
   "image": "https://aggelopouloscarpentry.com/assets/hero/aggelopoulos-carpentry-hero.webp",
-  "logo": "https://aggelopoulosmycanva.wordpress.com/wp-content/uploads/2024/03/aggelopoulos-carpentry-logo-hd.png",
+  "logo": "https://aggelopouloscarpentry.com/assets/img/logo-hd.png",
   "telephone": "+30 693 681 5779",
   "address": {
     "@type": "PostalAddress",
@@ -202,21 +205,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NQ462JWK');</script>
 <!-- End Google Tag Manager -->
 
-<script src="/assets/js/call-tracker.js?v=20261103" defer></script>
+<script src="/assets/js/call-tracker.js?v=20261130b" defer></script>
+<script src="/assets/js/insights.js?v=20261130b" defer></script>
 
 <link rel="stylesheet" href="/assets/css/consent.css?v=20261104g">
-<script src="/assets/js/consent.js?v=20261104g" defer></script>
+<script src="/assets/js/consent.js?v=20261130b" defer></script>
 
-<script src="/assets/js/favicon-injector.js"></script>
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#5D4E37">
 <style>
 /* ===== RESET ===== */
 html,body{margin:0;padding:0}
 body{background:#fff;color:#111}
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQ462JWK"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->  
   
 /* ===== THEME VARS ===== */
 .aggl{--accent:#5D4E37;--black:#111;--white:#fff;--muted:#6b6b6b;--star:#fbbc04}
@@ -261,9 +262,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   aspect-ratio:4/3; /* σταθερή αναλογία */
   border-radius:14px;overflow:hidden;
   box-shadow:0 1px 6px rgba(0,0,0,.12);
-  background:#eee;touch-action:none
+  background:#eee;touch-action:pan-y; /* κάθετο scroll της σελίδας επιτρέπεται, το οριζόντιο σύρσιμο το χειρίζεται το script */
+  cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
 }
-.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.ba-wrap ::selection,.ba-wrap::selection{background:transparent}
+.ba-knob:focus-visible{outline:3px solid #c9a46a;outline-offset:3px}
 .ba-before{z-index:1}
 .ba-after{z-index:2;clip-path:inset(0 50% 0 0)} /* start half/half */
 .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);z-index:3}
@@ -328,6 +332,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </style>
 <link rel="stylesheet" href="/assets/css/gallery.css?v=20261011d">
 <link rel="stylesheet" href="/assets/css/kouzina-showcase.css?v=20261011d">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261130b">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQ462JWK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- ===== ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ (ίδιο σε όλες τις σελίδες · /assets/css/nav.css + /assets/js/nav.js) ===== -->
 <link rel="stylesheet" href="/assets/css/nav.css?v=20261011d">
@@ -344,8 +355,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/ειδικές-κατασκευές/">Ειδικές κατασκευές</a></li>
           <li><a href="/επικοινωνία/">Επικοινωνία</a></li>
         </ul>
-        <a class="sn__cta" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κάλεσε τώρα</span></a>
+        <a class="sn__cta" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>693 681 5779</span></a>
       </nav>
+      <a class="sn__tel" href="tel:+306936815779" aria-label="Κλήση 693 681 5779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κλήση</span></a>
       <button type="button" class="sn__burger" aria-expanded="false" aria-controls="sn-menu" aria-label="Άνοιγμα μενού"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -360,13 +372,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="/έπιπλα-κουζίνας/" aria-current="page"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="10" width="17" height="10" rx="1.5"/><path d="M3.5 14.5h17M12 10v10M8 4h8l1.5 3h-11z"/></svg></span><span class="sn__txt"><b>Κουζίνες</b><small>Μελέτη, κατασκευή, τοποθέτηση</small></span></a></li>
         <li><a href="/έπιπλα-υπνοδωμάτιου/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2M5 21v1M19 21v1"/></svg></span><span class="sn__txt"><b>Ντουλάπες</b><small>Συρόμενες &amp; ανοιγόμενες</small></span></a></li>
         <li><a href="/έπιπλα-μπάνιου/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17v2.5a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z"/><path d="M6.5 12V6.5a2 2 0 0 1 3.8-.9"/><path d="M8 19.5l-1 1.5M16 19.5l1 1.5"/></svg></span><span class="sn__txt"><b>Έπιπλα μπάνιου</b><small>Ανθεκτικά &amp; καλαίσθητα</small></span></a></li>
-        <li><a href="/πόρτες-και-κουφώματα/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16"/><path d="M14.5 12.5h.01"/></svg></span><span class="sn__txt"><b>Πόρτες</b><small>Εσωτερικού χώρου, laminate &amp; κλασικές</small></span></a></li>
-        <li><a href="/ειδικές-κατασκευές/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5M7 14l1.5 1.5M9.5 11.5L11 13"/></svg></span><span class="sn__txt"><b>Ειδικές κατασκευές</b><small>Custom λύσεις σε ξύλο</small></span></a></li>
+        <li><a href="/πόρτες-και-κουφώματα/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16"/><path d="M14.5 12.5h.01"/></svg></span><span class="sn__txt"><b>Πόρτες</b><small>Εσωτερικού χώρου, πολυστρωματικές &amp; κλασικές</small></span></a></li>
+        <li><a href="/ειδικές-κατασκευές/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5M7 14l1.5 1.5M9.5 11.5L11 13"/></svg></span><span class="sn__txt"><b>Ειδικές κατασκευές</b><small>Κατασκευές κατά παραγγελία</small></span></a></li>
         <li><a href="/επικοινωνία/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="sn__txt"><b>Επικοινωνία</b><small>Χρυσάνθου 58, Περιστέρι</small></span></a></li>
       </ul>
     </nav>
     <div class="sn__pact">
-      <a class="sn__call" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κάλεσε τώρα<small>(+30) 693 6815 779</small></span></a>
+      <a class="sn__call" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κάλεσε τώρα<small>693 681 5779</small></span></a>
       <a class="sn__measure" href="/επικοινωνία/">Ζητήστε Δωρεάν Μέτρηση</a>
     </div>
     <div class="sn__info">
@@ -379,14 +391,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="aggl">
   <!-- ===== HERO ===== -->
-  <section class="hero" style="--hero-img:url(/assets/kouzines/aggelopoulos-epipla-kouzinas-hero.webp)">
+  <section class="hero has-img">
+    <picture class="hero__bg"><source type="image/avif" srcset="/assets/kouzines/aggelopoulos-epipla-kouzinas-hero-h640.avif 640w, /assets/kouzines/aggelopoulos-epipla-kouzinas-hero-h1024.avif 1024w, /assets/kouzines/aggelopoulos-epipla-kouzinas-hero-h1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="/assets/kouzines/aggelopoulos-epipla-kouzinas-hero-h640.webp 640w, /assets/kouzines/aggelopoulos-epipla-kouzinas-hero-h1024.webp 1024w, /assets/kouzines/aggelopoulos-epipla-kouzinas-hero-h1600.webp 1600w" sizes="100vw"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-hero-h1024.webp" alt="" width="1024" height="347" fetchpriority="high"></picture>
     <div class="inner">
 
       <div class="content">
         <h1>Έπιπλα Κουζίνας — Μελέτη, Κατασκευή, Τοποθέτηση</h1>
         <p>Blum/FGV μηχανισμοί, Gola ή μπάρα, λύσεις γωνίας (Magic Corner/μύλος), LED και πάγκοι 3–4 εκ. Παράδοση 10–20 ημέρες.</p>
+        <div class="hero-cta"><a class="hcta hcta--call" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Καλέστε 693 681 5779</span></a><a class="hcta hcta--ghost" href="/επικοινωνία/">Ζητήστε Δωρεάν Μέτρηση</a></div>
+        <p class="hero-hours">Δευτέρα–Παρασκευή <span class="nw">09:00–18:00</span> · Σάββατο <span class="nw">10:00–14:00</span></p>
       </div>
     </div>
+  </section>
+
+  <!-- ===== ΔΟΥΛΕΙΕΣ ΜΑΣ (tools/lp_upgrade.py): πραγματικές φωτογραφίες αμέσως κάτω από το hero ===== -->
+  <section class="works" aria-labelledby="works-title">
+    <div class="works__head"><div><h2 id="works-title">Δουλειές μας</h2><p>Πραγματικές φωτογραφίες από έργα που έχουμε παραδώσει, μία από κάθε έργο.</p></div><a class="works__all" href="#g-grid" data-slow-scroll>Όλες οι φωτογραφίες (62) ↓</a></div>
+    <ul class="works__list">
+      <li class="works__item"><button type="button" data-g-open="0" aria-label="Μεγέθυνση: Κουζίνα σε διάταξη Π σε απαλό πράσινο, με λευκό πάγκο και φωτισμό LED κάτω από τα ντουλάπια (Κέντρο Αθήνας)"><img src="/assets/kouzines/prasini-kouzina-kentro-athinas/123730-640.webp" alt="Κουζίνα σε διάταξη Π σε απαλό πράσινο, με λευκό πάγκο και φωτισμό LED κάτω από τα ντουλάπια (Κέντρο Αθήνας)" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Κουζίνα σε διάταξη Π σε απαλό πράσινο, με λευκό πάγκο και φωτισμό LED κάτω από τα ντουλάπια (Κέντρο Αθήνας)</span></span></button></li>
+      <li class="works__item"><button type="button" data-g-open="20" aria-label="Μεγέθυνση: Ανοιγόμενα προς τα πάνω ντουλάπια πάνω από το ψυγείο και τους φούρνους"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-1.21-t480.webp" alt="Ανοιγόμενα προς τα πάνω ντουλάπια πάνω από το ψυγείο και τους φούρνους" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Ανοιγόμενα προς τα πάνω ντουλάπια πάνω από το ψυγείο και τους φούρνους</span></span></button></li>
+      <li class="works__item"><button type="button" data-g-open="28" aria-label="Μεγέθυνση: Κουζίνα σε διάταξη Π με ντουλάπια τοίχου σε απόχρωση τσιμέντου"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-1.32-t480.webp" alt="Κουζίνα σε διάταξη Π με ντουλάπια τοίχου σε απόχρωση τσιμέντου" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Κουζίνα σε διάταξη Π με ντουλάπια τοίχου σε απόχρωση τσιμέντου</span></span></button></li>
+      <li class="works__item"><button type="button" data-g-open="33" aria-label="Μεγέθυνση: Κουζίνα σε διάταξη Π με ανοιχτόχρωμες προσόψεις, μπορντό λεπτομέρειες και γυάλινη βιτρίνα"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-1.34-t480.webp" alt="Κουζίνα σε διάταξη Π με ανοιχτόχρωμες προσόψεις, μπορντό λεπτομέρειες και γυάλινη βιτρίνα" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Κουζίνα σε διάταξη Π με ανοιχτόχρωμες προσόψεις, μπορντό λεπτομέρειες και γυάλινη βιτρίνα</span></span></button></li>
+      <li class="works__item"><button type="button" data-g-open="32" aria-label="Μεγέθυνση: Κλασική κουζίνα σε διάταξη Γ με λευκές ταμπλαδωτές πόρτες"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-1.5-t480.webp" alt="Κλασική κουζίνα σε διάταξη Γ με λευκές ταμπλαδωτές πόρτες" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Κλασική κουζίνα σε διάταξη Γ με λευκές ταμπλαδωτές πόρτες</span></span></button></li>
+      <li class="works__item"><button type="button" data-g-open="35" aria-label="Μεγέθυνση: Λευκή κουζίνα με σκούρο πάγκο και πλυντήριο πιάτων, από άλλη γωνία"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-1.14-t480.webp" alt="Λευκή κουζίνα με σκούρο πάγκο και πλυντήριο πιάτων, από άλλη γωνία" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Λευκή κουζίνα με σκούρο πάγκο και πλυντήριο πιάτων, από άλλη γωνία</span></span></button></li>
+      <li class="works__item"><button type="button" data-g-open="22" aria-label="Μεγέθυνση: Κουζίνα σε χάλκινη απόχρωση με λευκό πάγκο και εντοιχισμένες συσκευές"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-1.7-t480.webp" alt="Κουζίνα σε χάλκινη απόχρωση με λευκό πάγκο και εντοιχισμένες συσκευές" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Κουζίνα σε χάλκινη απόχρωση με λευκό πάγκο και εντοιχισμένες συσκευές</span></span></button></li>
+      <li class="works__item"><button type="button" data-g-open="52" aria-label="Μεγέθυνση: Ο πάγκος της νησίδας από κοντά"><img src="/assets/kouzines/aggelopoulos-epipla-kouzinas-1.26-t480.webp" alt="Ο πάγκος της νησίδας από κοντά" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><span>Ο πάγκος της νησίδας από κοντά</span></span></button></li>
+    </ul>
   </section>
 
   <div class="section-gap"></div>
@@ -421,7 +451,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <figure class="cs-shot" data-shot="5"><picture><source type="image/avif" srcset="/assets/kouzines/leuki-kouzina-gola/153231d-640.avif 640w, /assets/kouzines/leuki-kouzina-gola/153231d-1024.avif 1024w, /assets/kouzines/leuki-kouzina-gola/153231d-1600.avif 1600w, /assets/kouzines/leuki-kouzina-gola/153231d-2400.avif 2400w" sizes="(min-width:1024px) 58vw, 100vw"><source type="image/webp" srcset="/assets/kouzines/leuki-kouzina-gola/153231d-640.webp 640w, /assets/kouzines/leuki-kouzina-gola/153231d-1024.webp 1024w, /assets/kouzines/leuki-kouzina-gola/153231d-1600.webp 1600w, /assets/kouzines/leuki-kouzina-gola/153231d-2400.webp 2400w" sizes="(min-width:1024px) 58vw, 100vw"><img src="/assets/kouzines/leuki-kouzina-gola/153231d-1600.jpg" width="1600" height="1200" alt="Λεπτομέρεια από τα κρεμαστά και τα ντουλάπια βάσης πριν από τον πάγκο: ο τοίχος όπου θα τοποθετηθεί πλακάκι και, κάτω από τα κρεμαστά, LED φωτισμός" loading="lazy" decoding="async"></picture></figure>
           <div class="cs-progress"><span class="cs-progress__num"><b data-cs-num>01</b> / 06</span><span class="cs-progress__track"><i data-cs-fill></i></span></div>
         </div>
-        <nav class="cs-dots" aria-label="Κεφάλαια του έργου"><button type="button" data-go="0" aria-current="step" aria-label="Κεφάλαιο 01: Διάταξη Γ &amp; κρεμαστά μέχρι το ταβάνι"><span>01</span></button><button type="button" data-go="1" aria-label="Κεφάλαιο 02: Σύστημα Gola, χωρίς χερούλια"><span>02</span></button><button type="button" data-go="2" aria-label="Κεφάλαιο 03: Συρτάρια με φρένο"><span>03</span></button><button type="button" data-go="3" aria-label="Κεφάλαιο 04: Ντουλάπια κουζίνας, οργανωμένα"><span>04</span></button><button type="button" data-go="4" aria-label="Κεφάλαιο 05: High Gloss &amp; custom απορροφητήρας"><span>05</span></button><button type="button" data-go="5" aria-label="Κεφάλαιο 06: Τελική μορφή: μάρμαρο, πλακάκι, LED"><span>06</span></button></nav>
+        <nav class="cs-dots" aria-label="Κεφάλαια του έργου"><button type="button" data-go="0" aria-current="step" aria-label="Κεφάλαιο 01: Διάταξη Γ &amp; κρεμαστά μέχρι το ταβάνι"><span>01</span></button><button type="button" data-go="1" aria-label="Κεφάλαιο 02: Σύστημα Gola, χωρίς χερούλια"><span>02</span></button><button type="button" data-go="2" aria-label="Κεφάλαιο 03: Συρτάρια με φρένο"><span>03</span></button><button type="button" data-go="3" aria-label="Κεφάλαιο 04: Ντουλάπια κουζίνας, οργανωμένα"><span>04</span></button><button type="button" data-go="4" aria-label="Κεφάλαιο 05: High Gloss &amp; απορροφητήρας κατά παραγγελία"><span>05</span></button><button type="button" data-go="5" aria-label="Κεφάλαιο 06: Τελική μορφή: μάρμαρο, πλακάκι, LED"><span>06</span></button></nav>
       </div>
       <ol class="cs-chapters">
         <li class="cs-ch is-active" data-ch="0">
@@ -464,9 +494,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <figure class="cs-ch__media" data-lb="6" data-cursor="Προβολή"><picture><source type="image/avif" srcset="/assets/kouzines/leuki-kouzina-gola/153508-640.avif 480w, /assets/kouzines/leuki-kouzina-gola/153508-1024.avif 768w, /assets/kouzines/leuki-kouzina-gola/153508-1600.avif 1200w, /assets/kouzines/leuki-kouzina-gola/153508-2400.avif 1800w" sizes="100vw"><source type="image/webp" srcset="/assets/kouzines/leuki-kouzina-gola/153508-640.webp 480w, /assets/kouzines/leuki-kouzina-gola/153508-1024.webp 768w, /assets/kouzines/leuki-kouzina-gola/153508-1600.webp 1200w, /assets/kouzines/leuki-kouzina-gola/153508-2400.webp 1800w" sizes="100vw"><img src="/assets/kouzines/leuki-kouzina-gola/153508-1600.jpg" width="1200" height="1600" alt="Εντοιχισμένο πλυντήριο πιάτων και απορροφητήρας με λαβή από το ίδιο High Gloss πάνελ" loading="lazy" decoding="async"></picture></figure>
           <div class="cs-ch__in">
             <p class="cs-ch__num">05 <span>/ 06</span></p>
-            <h3 class="cs-ch__title">High Gloss &amp; custom απορροφητήρας</h3>
+            <h3 class="cs-ch__title">High Gloss &amp; απορροφητήρας κατά παραγγελία</h3>
             <p class="cs-ch__text">Οι πόρτες είναι High Gloss λευκές και αντανακλούν το φως του χώρου. Ο απορροφητήρας χάνεται μέσα στα κρεμαστά, με λαβή κατά παραγγελία από το ίδιο High Gloss πάνελ, και το πλυντήριο πιάτων παίρνει πρόσοψη ίδια με τα ντουλάπια.</p>
-            <ul class="cs-chips"><li>High Gloss λευκό</li><li>Custom λαβή απορροφητήρα</li><li>Εντοιχισμένο πλυντήριο πιάτων</li></ul>
+            <ul class="cs-chips"><li>High Gloss λευκό</li><li>Λαβή απορροφητήρα κατά παραγγελία</li><li>Εντοιχισμένο πλυντήριο πιάτων</li></ul>
           </div>
         </li>
         <li class="cs-ch" data-ch="5">
@@ -492,7 +522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <img class="cs-hs__alt" data-alt="153508" data-src="/assets/kouzines/leuki-kouzina-gola/detail-153508-1600.webp" data-srcset="/assets/kouzines/leuki-kouzina-gola/detail-153508-1024.webp 1024w, /assets/kouzines/leuki-kouzina-gola/detail-153508-1600.webp 1600w" sizes="(min-width:1100px) 1068px, 100vw" alt="Εντοιχισμένο πλυντήριο πιάτων και απορροφητήρας με λαβή από το ίδιο High Gloss πάνελ" decoding="async" hidden>
           <span class="cs-hs__veil" aria-hidden="true"></span>
           <button class="cs-dot" type="button" style="--x:70%;--y:17%" data-x="70" data-y="17" data-z="2.1" aria-controls="cs-hs-card" aria-expanded="false" data-t="Κρεμαστά μέχρι το ταβάνι" data-d="Δύο σειρές κρεμαστά ντουλάπια φτάνουν ως το ταβάνι, χωρίς κενό από πάνω για σκόνη."><span class="sr">Κρεμαστά μέχρι το ταβάνι</span></button>
-          <button class="cs-dot" type="button" style="--x:53.8%;--y:41.2%" data-x="53.8" data-y="41.2" data-z="3.0" data-alt="153508" data-ax="56" data-ay="40" data-az="1.15" aria-controls="cs-hs-card" aria-expanded="false" data-t="Απορροφητήρας με custom λαβή" data-d="Ο απορροφητήρας είναι ενσωματωμένος στα κρεμαστά. Η λαβή του είναι κατά παραγγελία, από το ίδιο High Gloss πάνελ με τις πόρτες."><span class="sr">Απορροφητήρας με custom λαβή</span></button>
+          <button class="cs-dot" type="button" style="--x:53.8%;--y:41.2%" data-x="53.8" data-y="41.2" data-z="3.0" data-alt="153508" data-ax="56" data-ay="40" data-az="1.15" aria-controls="cs-hs-card" aria-expanded="false" data-t="Απορροφητήρας με λαβή κατά παραγγελία" data-d="Ο απορροφητήρας είναι ενσωματωμένος στα κρεμαστά. Η λαβή του είναι κατά παραγγελία, από το ίδιο High Gloss πάνελ με τις πόρτες."><span class="sr">Απορροφητήρας με λαβή κατά παραγγελία</span></button>
           <button class="cs-dot" type="button" style="--x:64.4%;--y:58.2%" data-x="64.4" data-y="58.2" data-z="2.6" data-alt="153444r" data-ax="40" data-ay="40" data-az="1.1" aria-controls="cs-hs-card" aria-expanded="false" data-t="Προφίλ Gola" data-d="Στη θέση του χερουλιού, ένα χωνευτό κανάλι Gola: το συρτάρι ή η πόρτα πιάνεται από την εσοχή."><span class="sr">Προφίλ Gola</span></button>
           <button class="cs-dot" type="button" style="--x:66%;--y:67%" data-x="66" data-y="67" data-z="2.3" data-alt="153409" data-ax="60" data-ay="50" data-az="1.12" aria-controls="cs-hs-card" aria-expanded="false" data-t="Συρτάρια με φρένο" data-d="Συρτάρια με μηχανισμούς φρένου που κλείνουν αθόρυβα και ομαλά. Στη λεπτομέρεια: τα συρτάρια ανοιχτά."><span class="sr">Συρτάρια με φρένο</span></button>
           <button class="cs-dot" type="button" style="--x:80.6%;--y:47%" data-x="80.6" data-y="47" data-z="2.4" aria-controls="cs-hs-card" aria-expanded="false" data-t="Πλακάκι &amp; LED" data-d="Στον τοίχο πάνω από τον πάγκο θα τοποθετηθεί πλακάκι, και κάτω από τα κρεμαστά LED φωτισμός."><span class="sr">Πλακάκι &amp; LED</span></button>
@@ -541,7 +571,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Θέλετε κάτι αντίστοιχο στον δικό σας χώρο;</h3>
         <div class="cs-cta__row">
           <a class="cs-btn" data-magnetic href="https://aggelopouloscarpentry.com/επικοινωνία/"><span>Ζητήστε Δωρεάν Μέτρηση</span></a>
-          <a class="cs-tel" href="tel:+306936815779">ή καλέστε (+30) 693 6815 779</a>
+          <a class="cs-tel" href="tel:+306936815779">ή καλέστε 693 681 5779</a>
         </div>
       </div>
     </div>
@@ -562,14 +592,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="wrap ba" id="before-after">
     <div class="head">
       <h2>Πριν / Μετά — Πραγματική Αναβάθμιση Χώρου</h2>
-      <p>Σύρετε τον δείκτη για να συγκρίνετε τον χώρο <em>πριν</em> και <em>μετά</em> την τοποθέτηση. Δείτε την ποιότητα φινιρίσματος και την εργονομία από κοντά· έπειτα συνεχίστε στη <strong>gallery</strong> για περισσότερα έργα.</p>
+      <p>Σύρετε τον δείκτη για να συγκρίνετε τον χώρο <em>πριν</em> και <em>μετά</em> την τοποθέτηση. Δείτε την ποιότητα φινιρίσματος και την εργονομία από κοντά· έπειτα συνεχίστε στις <strong>φωτογραφίες</strong> για περισσότερα έργα.</p>
     </div>
 
     <div class="ba-wrap" id="ba-wrap" aria-label="Σύγκριση Πριν / Μετά">
       <img width="1024" height="1024" class="ba-before" src="/assets/kouzines/aggelopoulos-epipla-kouzinas-before.webp" alt="Κουζίνα πριν την ανακαίνιση" loading="lazy" decoding="async">
       <img width="1024" height="1024" class="ba-after"  src="/assets/kouzines/aggelopoulos-epipla-kouzinas-after.webp"  alt="Κουζίνα μετά την ολοκλήρωση" loading="lazy" decoding="async">
       <span class="ba-handle" id="ba-handle"></span>
-      <span class="ba-knob" id="ba-knob" aria-hidden="true"></span>
+      <span class="ba-knob" id="ba-knob" role="slider" tabindex="0" aria-label="Σύγκριση πριν και μετά" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% μετά"></span>
     </div>
   </section>
 
@@ -578,7 +608,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ===== GALLERY ===== -->
   <section class="wrap gallery" id="gallery">
     <div class="head">
-      <h2>Gallery Κουζινών</h2>
+      <h2>Κουζίνες που Φτιάξαμε</h2>
       <p><!-- hidden --></p>
     </div>
     <div class="g-grid" id="g-grid" aria-live="polite"></div>
@@ -655,7 +685,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <strong>Επικοινωνία</strong>
         <p class="muted" style="margin:6px 0 10px">
           Χρυσάνθου 58, Περιστέρι, 12136<br>
-          <a href="tel:+306936815779">(+30) 693 6815 779</a><br>
+          <a href="tel:+306936815779">693 681 5779</a><br>
           <a href="mailto:info@aggelopouloscarpentry.com">info@aggelopouloscarpentry.com</a>
         </p>
         <a class="btn" href="https://aggelopouloscarpentry.com/επικοινωνία/">Ζητήστε Δωρεάν Μέτρηση</a>
@@ -664,6 +694,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap bottom">
       <span class="year">© Aggelopoulos Carpentry 2026</span>
       <span class="tag">Φτιαγμένο με μεράκι από την <a class="credit" href="https://horizonwebstudio.online" target="_blank" rel="noopener">Horizon Web Studio</a></span>
+      <span class="tag"><a href="/πολιτική-απορρήτου/">Πολιτική απορρήτου</a></span>
       <span class="tag"><button type="button" class="cc-footer-link" data-cc-open>Ρυθμίσεις cookies</button></span>
     </div>
   </footer>
@@ -674,25 +705,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 (function(){
   var wrap=document.getElementById('ba-wrap'); if(!wrap) return;
   var after=wrap.querySelector('.ba-after'), handle=document.getElementById('ba-handle'), knob=document.getElementById('ba-knob');
-  var dragging=false;
-
-  function setX(px){
-    var r=wrap.getBoundingClientRect();
-    var x=Math.max(0,Math.min(px-r.left,r.width));
-    var pct=x/r.width*100;
-    after.style.clipPath='inset(0 calc('+(100-pct)+'%) 0 0)';
-    handle.style.left=pct+'%';
-    knob.style.left=pct+'%';
+  // Pointer events: ποντίκι + αφή. Με touch-action:pan-y το κάθετο σύρσιμο κάνει scroll τη σελίδα (pointercancel),
+  // το οριζόντιο μετακινεί τον δείκτη. preventDefault στο ποντίκι = καμία επιλογή εικόνας (το «μπλε» φόντο).
+  var dragging=false, cur=50;
+  function setPct(pct){
+    cur=Math.max(0,Math.min(100,pct));
+    after.style.clipPath='inset(0 '+(100-cur)+'% 0 0)';
+    handle.style.left=cur+'%';
+    knob.style.left=cur+'%';
+    knob.setAttribute('aria-valuenow',Math.round(cur));
+    knob.setAttribute('aria-valuetext',Math.round(cur)+'% μετά');
   }
-  function onDown(e){dragging=true; move(e);}
-  function onUp(){dragging=false;}
-  function move(e){ if(!dragging) return; var x=(e.touches?e.touches[0].clientX:e.clientX); setX(x); }
-
-  wrap.addEventListener('mousedown',onDown); window.addEventListener('mouseup',onUp);
-  wrap.addEventListener('mousemove',move);
-  wrap.addEventListener('touchstart',onDown,{passive:true});
-  wrap.addEventListener('touchmove',move,{passive:true});
-  wrap.addEventListener('touchend',onUp);
+  function setX(px){ var r=wrap.getBoundingClientRect(); setPct((px-r.left)/r.width*100); }
+  wrap.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'){ if(e.button!==0) return; e.preventDefault(); }
+    dragging=true; try{wrap.setPointerCapture(e.pointerId);}catch(_){}
+    setX(e.clientX);
+  });
+  wrap.addEventListener('pointermove',function(e){ if(dragging) setX(e.clientX); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ wrap.addEventListener(t,function(){ dragging=false; }); });
+  wrap.addEventListener('dragstart',function(e){ e.preventDefault(); });
+  knob.addEventListener('keydown',function(e){
+    var k=e.key, step=e.shiftKey?10:5;
+    if(k==='ArrowLeft'||k==='ArrowDown'){ setPct(cur-step); e.preventDefault(); }
+    else if(k==='ArrowRight'||k==='ArrowUp'){ setPct(cur+step); e.preventDefault(); }
+    else if(k==='Home'){ setPct(0); e.preventDefault(); }
+    else if(k==='End'){ setPct(100); e.preventDefault(); }
+  });
 })();
 </script>
 
@@ -702,12 +741,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   window.AGGLO_IMG_EXT  = 'webp';
   window.AGGLO_IMG_NAMER = function(i,ext){ return 'aggelopoulos-epipla-kouzinas-1.' + i + '.' + ext; };
     /* Νέο έργο πρώτο στη gallery (σήμα «ΝΕΟ») */
-  window.AGGLO_EXTRA = [{"u": "/assets/kouzines/leuki-kouzina-gola/153427-1024.webp", "cap": "Λευκή High Gloss κουζίνα χωρίς χερούλια (Gola) σε διάταξη Γ, με κρεμαστά μέχρι το ταβάνι"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153409-1024.webp", "cap": "Συρτάρια με φρένο ανοιχτά, στη γωνία της διάταξης Γ"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153045-1024.webp", "cap": "Ντουλάπια κουζίνας ανοιχτά: ράφια σε όλο το ύψος και εσωτερικά συρτάρια"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153035-1024.webp", "cap": "Ντουλάπια κουζίνας με όλες τις πόρτες ανοιχτές"}, {"u": "/assets/kouzines/leuki-kouzina-gola/152955-1024.webp", "cap": "Εσωτερικά συρτάρια πίσω από τις κάτω πόρτες των ντουλαπιών κουζίνας"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153444r-1024.webp", "cap": "Ντουλάπια κουζίνας κλειστά: ενιαίες λευκές High Gloss προσόψεις με κανάλια Gola"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153508-1024.webp", "cap": "Εντοιχισμένο πλυντήριο πιάτων με High Gloss πρόσοψη και απορροφητήρας με λαβή από το ίδιο πάνελ"}];
+  window.AGGLO_EXTRA = [{"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/123730-1024.webp", "cap": "Κουζίνα σε διάταξη Π σε απαλό πράσινο, με λευκό πάγκο και φωτισμό LED κάτω από τα ντουλάπια (Κέντρο Αθήνας)"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/123737-1024.webp", "cap": "Η κουζίνα από τη γωνία: νεροχύτης, εστίες με φούρνο από κάτω και συρταριέρα"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/123804-1024.webp", "cap": "Ο νεροχύτης στη γωνία της διάταξης Π, με τα ντουλάπια τοίχου από πάνω"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/124025-1024.webp", "cap": "Συρτάρια ανοιχτά δίπλα στον φούρνο και ντουλάπι τοίχου ανοιχτό με ράφια"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/124033-1024.webp", "cap": "Η συρταριέρα δίπλα στον φούρνο με όλα τα συρτάρια ανοιχτά"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/123830-1024.webp", "cap": "Ανοξείδωτος νεροχύτης στον λευκό πάγκο, φωτισμένος από το LED"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/123916-1024.webp", "cap": "Ψηλό ντουλάπι τοίχου ανοιχτό, με ράφια σε όλο το ύψος"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/123929-1024.webp", "cap": "Τα γωνιακά ντουλάπια τοίχου ανοιχτά, με ράφια και στις δύο πλευρές"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/123947-1024.webp", "cap": "Ντουλάπι πάνω από τον νεροχύτη, ανοιχτό, με ράφια και πιατοθήκη"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/124126-1024.webp", "cap": "Ο λευκός πάγκος σε όλο το μήκος, με τη γραμμή φωτισμού LED"}, {"u": "/assets/kouzines/prasini-kouzina-kentro-athinas/124144-1024.webp", "cap": "Λεπτομέρεια του νεροχύτη και του πάγκου κάτω από το φως του LED"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153427-1024.webp", "cap": "Λευκή High Gloss κουζίνα χωρίς χερούλια (Gola) σε διάταξη Γ, με κρεμαστά μέχρι το ταβάνι"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153409-1024.webp", "cap": "Συρτάρια με φρένο ανοιχτά, στη γωνία της διάταξης Γ"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153045-1024.webp", "cap": "Ντουλάπια κουζίνας ανοιχτά: ράφια σε όλο το ύψος και εσωτερικά συρτάρια"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153035-1024.webp", "cap": "Ντουλάπια κουζίνας με όλες τις πόρτες ανοιχτές"}, {"u": "/assets/kouzines/leuki-kouzina-gola/152955-1024.webp", "cap": "Εσωτερικά συρτάρια πίσω από τις κάτω πόρτες των ντουλαπιών κουζίνας"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153444r-1024.webp", "cap": "Ντουλάπια κουζίνας κλειστά: ενιαίες λευκές High Gloss προσόψεις με κανάλια Gola"}, {"u": "/assets/kouzines/leuki-kouzina-gola/153508-1024.webp", "cap": "Εντοιχισμένο πλυντήριο πιάτων με High Gloss πρόσοψη και απορροφητήρας με λαβή από το ίδιο πάνελ"}];
   /* Σειρά gallery ανά έργο + περιγραφικές λεζάντες/alt */
   window.AGGLO_ORDER = [{"n": 22, "cap": "Κουζίνα σε σκούρο ξύλινο τόνο με κολόνες εντοιχισμένων συσκευών"}, {"n": 25, "cap": "Ψηλές κολόνες με φούρνο και φούρνο μικροκυμάτων δίπλα στο ψυγείο"}, {"n": 21, "cap": "Ανοιγόμενα προς τα πάνω ντουλάπια πάνω από το ψυγείο και τους φούρνους"}, {"n": 24, "cap": "Συρόμενο καλάθι στη γωνία, με πάγκο σε σκούρα όψη πέτρας"}, {"n": 7, "cap": "Κουζίνα σε χάλκινη απόχρωση με λευκό πάγκο και εντοιχισμένες συσκευές"}, {"n": 6, "cap": "Ψηλή κολόνα και ντουλάπια τοίχου σε χάλκινη απόχρωση"}, {"n": 8, "cap": "Ανοξείδωτος νεροχύτης πάνω από το πλυντήριο πιάτων"}, {"n": 9, "cap": "Συρταριέρα με οριζόντια χερούλια-προφίλ"}, {"n": 11, "cap": "Συρτάρι με θήκη μαχαιροπίρουνων και συρόμενο καλάθι"}, {"n": 10, "cap": "Εντοιχισμένο ψυγείο σε ψηλή κολόνα, με την πόρτα ανοιχτή"}, {"n": 32, "cap": "Κουζίνα σε διάταξη Π με ντουλάπια τοίχου σε απόχρωση τσιμέντου"}, {"n": 31, "cap": "Ανθρακί ντουλάπια βάσης και χερσόνησος με σκούρο πάγκο"}, {"n": 33, "cap": "Ντουλάπια τοίχου με κάθετα χερούλια και εντοιχισμένος φούρνος"}, {"n": 30, "cap": "Κατά την τοποθέτηση των ντουλαπιών βάσης"}, {"n": 5, "cap": "Κλασική κουζίνα σε διάταξη Γ με λευκές ταμπλαδωτές πόρτες"}, {"n": 34, "cap": "Κουζίνα σε διάταξη Π με ανοιχτόχρωμες προσόψεις, μπορντό λεπτομέρειες και γυάλινη βιτρίνα"}, {"n": 13, "cap": "Λευκή κουζίνα με σκούρο πάγκο και εντοιχισμένο φούρνο"}, {"n": 14, "cap": "Λευκή κουζίνα με σκούρο πάγκο και πλυντήριο πιάτων, από άλλη γωνία"}, {"n": 12, "cap": "Κατά την τοποθέτηση: λευκά ντουλάπια βάσης και τοίχου δίπλα στο παράθυρο"}, {"n": 17, "cap": "Χερσόνησος με πρόσοψη σε όψη ξύλου"}, {"n": 20, "cap": "Ντουλάπια τοίχου σε δύο σειρές, μπεζ και καφέ"}, {"n": 19, "cap": "Μπεζ ντουλάπια τοίχου πάνω από πάγκο σε όψη ξύλου"}, {"n": 18, "cap": "Γωνία με πάγκο σε όψη ξύλου κάτω από τα ντουλάπια τοίχου"}, {"n": 1, "cap": "Κουζίνα χωρίς χερούλια σε μπεζ-γκρι απόχρωση με λευκό νεροχύτη"}, {"n": 2, "cap": "Ντουλάπια τοίχου σε δύο επίπεδα πάνω από τον νεροχύτη"}, {"n": 3, "cap": "Συρτάρι με θήκη μαχαιροπίρουνων"}, {"n": 36, "cap": "Ανοιχτόχρωμα ντουλάπια βάσης με συρτάρια και πάγκο σε όψη ξύλου"}, {"n": 37, "cap": "Ντουλάπι νεροχύτη με ανοξείδωτο νεροχύτη"}, {"n": 38, "cap": "Ντουλάπι νεροχύτη ανοιχτό, με κάδο απορριμμάτων"}, {"n": 35, "cap": "Κατά την τοποθέτηση: σκελετοί ντουλαπιών με πάγκο σε όψη ξύλου"}, {"n": 39, "cap": "Χερσόνησος με σκούρα ξύλινη πρόσοψη και ανοιχτόχρωμο πάγκο"}, {"n": 41, "cap": "Σκούρα ξύλινα ντουλάπια βάσης με ανοξείδωτο νεροχύτη"}, {"n": 42, "cap": "Ανοιχτό συρτάρι με μεταλλικά πλαϊνά"}, {"n": 29, "cap": "Νησίδα με πάγκο σε σκούρα όψη ξύλου"}, {"n": 26, "cap": "Ο πάγκος της νησίδας από κοντά"}, {"n": 28, "cap": "Γωνία της νησίδας με τον πάγκο σε προεξοχή"}, {"n": 27, "cap": "Νησίδα με συρόμενη συρταριέρα ανοιχτή"}, {"n": 44, "cap": "Ντουλάπι με συρόμενο συρμάτινο καλάθι, σε όψη ανοιχτόχρωμου ξύλου"}, {"n": 45, "cap": "Ανοιχτό συρτάρι σε όψη ανοιχτόχρωμου ξύλου"}, {"n": 48, "cap": "Ψηλή κολόνα με εντοιχισμένο φούρνο και φούρνο μικροκυμάτων"}, {"n": 47, "cap": "Λευκή συρταριέρα με μεταλλικά χερούλια"}, {"n": 43, "cap": "Ντουλάπι νεροχύτη με κάδο και σκούρο πάγκο"}, {"n": 46, "cap": "Μηχανισμός συρόμενου καλαθιού, λεπτομέρεια"}, {"n": 15, "cap": "Κατά την τοποθέτηση: ψηλή κολόνα με συρόμενα καλάθια"}];
 </script>
 
-<script src="/assets/js/gallery.js?v=20261011d"></script>
-<script src="/assets/js/kouzina-showcase.js?v=20261011d"></script>
+<script src="/assets/js/gallery.js?v=20261130b"></script>
+<script src="/assets/js/kouzina-showcase.js?v=20261130b"></script>
 <script src="/assets/js/faq.js"></script>
-
+</body>
+</html>

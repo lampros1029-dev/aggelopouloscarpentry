@@ -1,0 +1,34 @@
+/* ===== Σελίδα αξιολόγησης /αξιολόγηση/ · πάνω στο questionnaire.css (.qz-*), εδώ μόνο τα δικά της (.rw-*) ===== */
+.rw-card{min-height:0}
+.rw-rate{margin:0;padding:0;border:0;min-width:0}
+.rw-rate legend{margin:0 0 6px;padding:0;font-size:clamp(22px,4.4vw,28px);line-height:1.2;font-weight:800;color:var(--qz-ink)}
+.rw-rate__help{margin:0 0 18px;color:var(--qz-muted);font-size:15px}
+.rw-stars{display:flex;gap:6px;flex-wrap:nowrap}
+.rw-star{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rw-star input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rw-star__ico{display:grid;place-items:center;width:clamp(48px,13vw,64px);height:clamp(48px,13vw,64px);border-radius:16px;border:1.5px solid var(--qz-line);background:#fff;color:#d9cfbf;transition:color .12s ease,border-color .12s ease,transform .12s ease,background-color .12s ease}
+.rw-star__ico svg{width:62%;height:62%}
+.rw-stars:hover .rw-star__ico{color:#e9b04a;border-color:#ecd39c;background:#fffaf0}
+.rw-stars .rw-star:hover ~ .rw-star .rw-star__ico{color:#d9cfbf;border-color:var(--qz-line);background:#fff}
+.rw-stars:not(:hover) .rw-star.is-on .rw-star__ico{color:#e2a53b;border-color:#e6c98c;background:#fffaf0}
+.rw-star:hover .rw-star__ico{transform:translateY(-2px)}
+.rw-star input:focus-visible + .rw-star__ico{outline:3px solid var(--qz-gold);outline-offset:2px}
+.rw-word{min-height:24px;margin:12px 0 0;font-weight:750;color:var(--qz-accent)}
+
+.rw-panel{margin-top:26px;padding-top:24px;border-top:1px solid var(--qz-line)}
+.rw-panel[hidden]{display:none}
+.rw-panel h2{margin:0 0 8px;font-size:clamp(21px,4vw,26px);line-height:1.2;font-weight:800;color:var(--qz-ink)}
+.rw-panel > p{margin:0 0 16px;color:#4b4237}
+.rw-tips{margin:0 0 20px;padding:14px 16px 14px 34px;border-radius:14px;background:#faf6ef;border:1px solid var(--qz-line);color:#4b4237}
+.rw-tips li{margin:3px 0}
+.rw-google{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.rw-google svg{width:22px;height:22px;flex:0 0 auto;background:#fff;border-radius:50%;padding:2px}
+.rw-note{margin:12px 0 0;font-size:14px;color:var(--qz-muted)}
+.rw-note a,.rw-alt a{color:var(--qz-accent);font-weight:700;text-underline-offset:3px}
+.rw-alt{margin:22px 0 0;padding-top:16px;border-top:1px dashed var(--qz-line);font-size:14.5px;color:var(--qz-muted)}
+.rw-grid{display:grid;gap:0 16px}
+@media (min-width:700px){.rw-grid{grid-template-columns:1fr 1fr}}
+.rw-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-start;margin-top:4px}
+.rw-actions .qz-btn{margin-left:0;margin-right:0}
+.rw-change{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.rw-star__ico{transition:none}}

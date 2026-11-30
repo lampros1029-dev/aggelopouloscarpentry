@@ -106,7 +106,7 @@
     addEventListener('pointerdown',function(){ ptrDown=true; },{passive:true});
     addEventListener('pointerup',function(){ ptrDown=false; armIdle(); },{passive:true});
     function settle(){
-      if(!PIN.matches||anim||ptrDown||lbOpen()) return;
+      if(!PIN.matches||anim||ptrDown||lbOpen()||document.documentElement.classList.contains('is-autoscroll')) return; // όχι snap όσο τρέχει η αργή κύλιση του gallery.js
       var s=scrollY, y0=Y(0), yN=Y(N-1), h=H();
       if(s<=y0+4||s>=yN-4) return;                       // outside or exactly on the first/last chapter: leave the page alone
       var f=(s-y0)/h, i=Math.round(f);

@@ -1,9 +1,13 @@
+<!doctype html>
+<html lang="el">
+<head>
 <!-- Aggelopoulos – HTML v35 (SEO pack + JSON-LD + hero preload, no design change) -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicons/android-chrome-192x192.png">
 <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
-<script src="/assets/js/favicon-injector.js"></script>
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#5D4E37">
 
 <!-- ===== HEAD SEO PACK ===== -->
 <title>Ξυλουργός Περιστέρι Αθήνα | Κουζίνες, Ντουλάπες, Ειδικές Κατασκευές – Aggelopoulos Carpentry</title>
@@ -34,9 +38,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 
 <link rel="stylesheet" href="/assets/css/consent.css?v=20261104g">
-<script src="/assets/js/consent.js?v=20261104g" defer></script>
+<script src="/assets/js/consent.js?v=20261130b" defer></script>
 
-<script src="/assets/js/call-tracker.js?v=20261103" defer></script>
+<script src="/assets/js/call-tracker.js?v=20261130b" defer></script>
+<script src="/assets/js/insights.js?v=20261130b" defer></script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -45,16 +50,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:url" content="https://aggelopouloscarpentry.com/">
 <meta property="og:title" content="Ξυλουργός Περιστέρι Αθήνα | Κουζίνες, Ντουλάπες, Ειδικές Κατασκευές">
 <meta property="og:description" content="Από το 1960. Κουζίνες, ντουλάπες, μπάνια, πόρτες & ειδικές κατασκευές. Δωρεάν μέτρηση. Παράδοση 10–20 ημέρες.">
-<meta property="og:image" content="https://aggelopoulosmycanva.wordpress.com/wp-content/uploads/2024/03/0-02-05-dba3eacdcd4c341fcc8d85ec135e8d3010c0fb17d5d6bc4b7be373533acae7e8_4cff8454.jpg">
+<meta property="og:image" content="https://aggelopouloscarpentry.com/assets/img/og-image.jpg">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aggelopoulos Carpentry – Ξυλουργικές Λύσεις">
 <meta name="twitter:description" content="Κουζίνες, Ντουλάπες, Μπάνια, Πόρτες, Ειδικές Κατασκευές. Περιστέρι & Αθήνα.">
-<meta name="twitter:image" content="https://aggelopoulosmycanva.wordpress.com/wp-content/uploads/2024/03/0-02-05-dba3eacdcd4c341fcc8d85ec135e8d3010c0fb17d5d6bc4b7be373533acae7e8_4cff8454.jpg">
+<meta name="twitter:image" content="https://aggelopouloscarpentry.com/assets/img/og-image.jpg">
 
 <!-- LCP hint: preload hero image (keeps same visual; speeds up paint) -->
-<link rel="preload" as="image" href="/assets/hero/aggelopoulos-carpentry-hero.webp" type="image/webp" fetchpriority="high" />
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/hero/aggelopoulos-carpentry-hero-h640.avif 640w, /assets/hero/aggelopoulos-carpentry-hero-h1024.avif 1024w, /assets/hero/aggelopoulos-carpentry-hero-h1600.avif 1600w" imagesizes="100vw" fetchpriority="high">
 
 <style>
 /* ====== RESET ====== */
@@ -78,7 +83,7 @@ body{background:#fff;color:#111}
 .btn:focus{outline:2px solid rgba(93,78,55,.45);outline-offset:2px;border-radius:999px}
 
 /* ====== HERO ====== */
-.hero{position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:var(--accent)}
+.hero{position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:#1f1a12}
 .hero .inner{min-height:clamp(260px,50vh,540px);display:flex;align-items:center;justify-content:center;padding:36px 20px;background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,.62)), var(--hero-img) center 55%/cover no-repeat}
 .hero .content{max-width:1200px;margin:0 auto;text-align:center;color:#fff;padding:0 18px}
 .hero .logo{width:min(340px,68%);height:auto;display:block;margin:0 auto 10px}
@@ -130,25 +135,6 @@ body{background:#fff;color:#111}
 .acc-panel{max-height:0;overflow:hidden;opacity:0;padding:0 16px;transition:max-height .3s ease,opacity .3s ease,padding-top .3s ease}
 .acc-item.open .acc-panel{opacity:1;padding-top:10px}
 .acc-panel p{margin:0 0 10px}
-
-/* ====== REVIEWS – Google only (COMPACT) ====== */
-.reviews h2{margin:0 0 4px}
-.reviews .gwrap{background:#f7f8fb;border-radius:14px;padding:6px}
-#elfsight-container{max-width:920px;margin:6px auto;min-height:420px} /* δεσμευμένος χώρος για το widget κριτικών (CLS) */
-#elfsight-container > div{height:auto !important}
-#elfsight-container .eapps-widget,
-#elfsight-container [class^="eapps-"],
-#elfsight-container [class*=" eapps-"]{
-  min-height:0 !important;
-  height:auto !important;
-  max-height:420px !important;
-  overflow:hidden !important;
-  border-radius:12px !important;
-}
-@media (min-width:1200px){
-  #elfsight-container{max-width:860px}
-  #elfsight-container .eapps-widget{max-height:380px !important}
-}
 
 /* ====== CONTACT ====== */
 .contact .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
@@ -218,11 +204,6 @@ body{background:#fff;color:#111}
   .about .wrap > div{order:1}
   .about .img{order:2;width:100%;border-radius:14px;overflow:hidden;margin:6px 0 2px}
   .about .img img{display:block;width:100% !important;height:auto !important}
-
-  /* === REVIEWS: ακόμη πιο «σφιχτό» στο κινητό === */
-  .reviews .gwrap{padding:4px}
-  #elfsight-container{max-width:96%;margin:6px auto}
-  #elfsight-container .eapps-widget{max-height:340px !important;border-radius:12px !important}
 }
 
 /* Helpers */
@@ -230,7 +211,9 @@ body{background:#fff;color:#111}
 .aggl{overflow-x:hidden}
 .footer .box .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;max-width:100%;box-sizing:border-box;white-space:normal;margin-top:4px}
 </style>
-
+<link rel="stylesheet" href="/assets/css/site.css?v=20261130b">
+</head>
+<body>
 <!-- ===== ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ (ίδιο σε όλες τις σελίδες · /assets/css/nav.css + /assets/js/nav.js) ===== -->
 <link rel="stylesheet" href="/assets/css/nav.css?v=20261011d">
 <header class="sn" id="sn">
@@ -246,8 +229,9 @@ body{background:#fff;color:#111}
           <li><a href="/ειδικές-κατασκευές/">Ειδικές κατασκευές</a></li>
           <li><a href="/επικοινωνία/">Επικοινωνία</a></li>
         </ul>
-        <a class="sn__cta" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κάλεσε τώρα</span></a>
+        <a class="sn__cta" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>693 681 5779</span></a>
       </nav>
+      <a class="sn__tel" href="tel:+306936815779" aria-label="Κλήση 693 681 5779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κλήση</span></a>
       <button type="button" class="sn__burger" aria-expanded="false" aria-controls="sn-menu" aria-label="Άνοιγμα μενού"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -262,13 +246,13 @@ body{background:#fff;color:#111}
         <li><a href="/έπιπλα-κουζίνας/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="10" width="17" height="10" rx="1.5"/><path d="M3.5 14.5h17M12 10v10M8 4h8l1.5 3h-11z"/></svg></span><span class="sn__txt"><b>Κουζίνες</b><small>Μελέτη, κατασκευή, τοποθέτηση</small></span></a></li>
         <li><a href="/έπιπλα-υπνοδωμάτιου/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2M5 21v1M19 21v1"/></svg></span><span class="sn__txt"><b>Ντουλάπες</b><small>Συρόμενες &amp; ανοιγόμενες</small></span></a></li>
         <li><a href="/έπιπλα-μπάνιου/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17v2.5a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z"/><path d="M6.5 12V6.5a2 2 0 0 1 3.8-.9"/><path d="M8 19.5l-1 1.5M16 19.5l1 1.5"/></svg></span><span class="sn__txt"><b>Έπιπλα μπάνιου</b><small>Ανθεκτικά &amp; καλαίσθητα</small></span></a></li>
-        <li><a href="/πόρτες-και-κουφώματα/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16"/><path d="M14.5 12.5h.01"/></svg></span><span class="sn__txt"><b>Πόρτες</b><small>Εσωτερικού χώρου, laminate &amp; κλασικές</small></span></a></li>
-        <li><a href="/ειδικές-κατασκευές/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5M7 14l1.5 1.5M9.5 11.5L11 13"/></svg></span><span class="sn__txt"><b>Ειδικές κατασκευές</b><small>Custom λύσεις σε ξύλο</small></span></a></li>
+        <li><a href="/πόρτες-και-κουφώματα/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16"/><path d="M14.5 12.5h.01"/></svg></span><span class="sn__txt"><b>Πόρτες</b><small>Εσωτερικού χώρου, πολυστρωματικές &amp; κλασικές</small></span></a></li>
+        <li><a href="/ειδικές-κατασκευές/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5M7 14l1.5 1.5M9.5 11.5L11 13"/></svg></span><span class="sn__txt"><b>Ειδικές κατασκευές</b><small>Κατασκευές κατά παραγγελία</small></span></a></li>
         <li><a href="/επικοινωνία/"><span class="sn__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="sn__txt"><b>Επικοινωνία</b><small>Χρυσάνθου 58, Περιστέρι</small></span></a></li>
       </ul>
     </nav>
     <div class="sn__pact">
-      <a class="sn__call" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κάλεσε τώρα<small>(+30) 693 6815 779</small></span></a>
+      <a class="sn__call" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Κάλεσε τώρα<small>693 681 5779</small></span></a>
       <a class="sn__measure" href="/επικοινωνία/">Ζητήστε Δωρεάν Μέτρηση</a>
     </div>
     <div class="sn__info">
@@ -281,17 +265,47 @@ body{background:#fff;color:#111}
 
 <div class="aggl">
   <!-- ===== HERO ===== -->
-  <section class="hero" style="--hero-img:url(/assets/hero/aggelopoulos-carpentry-hero.webp)">
+  <section class="hero has-img">
+    <picture class="hero__bg"><source type="image/avif" srcset="/assets/hero/aggelopoulos-carpentry-hero-h640.avif 640w, /assets/hero/aggelopoulos-carpentry-hero-h1024.avif 1024w, /assets/hero/aggelopoulos-carpentry-hero-h1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="/assets/hero/aggelopoulos-carpentry-hero-h640.webp 640w, /assets/hero/aggelopoulos-carpentry-hero-h1024.webp 1024w, /assets/hero/aggelopoulos-carpentry-hero-h1600.webp 1600w" sizes="100vw"><img src="/assets/hero/aggelopoulos-carpentry-hero-h1024.webp" alt="" width="1024" height="768" fetchpriority="high"></picture>
     <div class="inner"><div class="content">
-      <img class="logo" src="https://aggelopoulosmycanva.wordpress.com/wp-content/uploads/2024/03/aggelopoulos-carpentry-logo-hd.png" alt="Aggelopoulos Carpentry — από το 1960" width="1656" height="602" fetchpriority="high">
+      <img class="logo" src="/assets/img/logo-hd-600.webp" srcset="/assets/img/logo-hd-600.webp 600w, /assets/img/logo-hd-1200.webp 1200w" sizes="(max-width:600px) 70vw, 420px" alt="Aggelopoulos Carpentry — από το 1960" width="1656" height="602" fetchpriority="high">
       <h1>Ξυλουργικές Λύσεις στην Αθήνα</h1>
       <p>Κουζίνες, Ντουλάπες, Μπάνια, Πόρτες &amp; Ειδικές Κατασκευές. <strong>Blum &amp; FGV</strong> μηχανισμοί, <strong>Gola</strong> ή πόμολο μπάρα, λύσεις γωνίας (Magic Corner/περιστρεφόμενος μύλος), <strong>LED</strong>, <strong>πάγκοι 3–4 εκ.</strong>. <strong>Παράδοση 10–20 ημέρες</strong>.</p>
-      <div class="cta">
-        <a href="https://aggelopouloscarpentry.com/επικοινωνία/" class="btn">Ζητήστε Δωρεάν Μέτρηση</a>
-        <a href="tel:+306936815779" class="btn">Κάλεσε Τώρα</a>
-      </div>
-      <div class="badge">60+ έτη εμπειρίας • 50+ έργα/έτος • 4.9★ αξιολογήσεις</div>
+      <div class="hero-cta"><a class="hcta hcta--call" href="tel:+306936815779"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Καλέστε 693 681 5779</span></a><a class="hcta hcta--ghost" href="/επικοινωνία/">Ζητήστε Δωρεάν Μέτρηση</a></div>
+      <p class="hero-hours">Δευτέρα–Παρασκευή <span class="nw">09:00–18:00</span> · Σάββατο <span class="nw">10:00–14:00</span></p>
+      <div class="badge">60+ έτη εμπειρίας • 50+ έργα/έτος • <span data-rv-rating-ext>5,0</span>★ στο Google</div>
     </div></div>
+  </section>
+
+  <!-- ===== ΔΟΥΛΕΙΕΣ ΜΑΣ (tools/lp_upgrade.py): πραγματικές φωτογραφίες αμέσως κάτω από το hero ===== -->
+  <section class="works works--cats" aria-labelledby="works-title">
+    <div class="works__head"><div><h2 id="works-title">Δουλειές μας</h2><p>Μία δουλειά από κάθε κατηγορία. Πατήστε για να δείτε όλα τα έργα της.</p></div></div>
+    <ul class="works__list">
+      <li class="works__item"><a href="/έπιπλα-κουζίνας/"><img src="/assets/kouzines/prasini-kouzina-kentro-athinas/123730-640.webp" alt="Κουζίνα σε διάταξη Π σε απαλό πράσινο, με λευκό πάγκο και φωτισμό LED κάτω από τα ντουλάπια (Κέντρο Αθήνας)" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><small>Κουζίνες →</small><span>Πράσινη κουζίνα Π με LED, Κέντρο Αθήνας</span></span></a></li>
+      <li class="works__item"><a href="/έπιπλα-υπνοδωμάτιου/"><img src="/assets/ntoulapes/syromeni-kathreftis/133506-640.webp" alt="Τρίφυλλη συρόμενη ντουλάπα μέχρι το ταβάνι, με καθρέφτη στο μεσαίο φύλλο και οριζόντια προφίλ αλουμινίου" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><small>Ντουλάπες →</small><span>Συρόμενη ντουλάπα με καθρέφτη</span></span></a></li>
+      <li class="works__item"><a href="/έπιπλα-μπάνιου/"><img src="/assets/epipla-mpaniou/aggelopoulos-epipla-mpaniou-4-t480.webp" alt="Έπιπλο μπάνιου σε ξύλινη απόχρωση με ντουλάπια και συρτάρια" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><small>Έπιπλα μπάνιου →</small><span>Έπιπλο μπάνιου σε ξύλινη απόχρωση</span></span></a></li>
+      <li class="works__item"><a href="/πόρτες-και-κουφώματα/"><img src="/assets/portes/aggelopoulos-portes-2-t480.webp" alt="Εσωτερική πόρτα σε γκρι-ξύλινη απόχρωση με κάσα" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><small>Πόρτες →</small><span>Εσωτερική πόρτα με κάσα</span></span></a></li>
+      <li class="works__item"><a href="/ειδικές-κατασκευές/"><img src="/assets/kataskeues/aggelopoulos-eidikes-kataskeues-4-t480.webp" alt="Πάγκος με ανάγλυφη επένδυση από ξύλινα τεμάχια σε διάφορα βάθη" width="480" height="360" loading="lazy" decoding="async"><span class="works__cap" aria-hidden="true"><small>Ειδικές κατασκευές →</small><span>Πάγκος με ανάγλυφο μασίφ ξύλο</span></span></a></li>
+    </ul>
+  </section>
+
+  <!-- ===== ΞΕΚΙΝΗΣΤΕ ΕΔΩ (tools/lp_upgrade.py): αφετηρία του ερωτηματολογίου, χωρίς popup ===== -->
+  <section class="qstart" aria-labelledby="qstart-title">
+    <div class="qstart__card">
+      <div class="qstart__head">
+        <p class="qstart__kicker">Δωρεάν μέτρηση</p>
+        <h2 id="qstart-title">Τι θέλετε να φτιάξουμε;</h2>
+        <p>Διαλέξτε τι σας ενδιαφέρει και στείλτε μας δύο λόγια για τον χώρο σας. Θα σας καλέσουμε για να κανονίσουμε τη μέτρηση.</p>
+      </div>
+      <ul class="qstart__tiles">
+        <li><a class="qstart__tile" href="/επικοινωνία/?s=kitchen"><span class="qstart__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="10" width="17" height="10" rx="1.5"/><path d="M3.5 14.5h17M12 10v10M8 4h8l1.5 3h-11z"/></svg></span><span class="qstart__lbl">Κουζίνα</span><span class="qstart__go" aria-hidden="true">→</span></a></li>
+        <li><a class="qstart__tile" href="/επικοινωνία/?s=wardrobe"><span class="qstart__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2M5 21v1M19 21v1"/></svg></span><span class="qstart__lbl">Ντουλάπα</span><span class="qstart__go" aria-hidden="true">→</span></a></li>
+        <li><a class="qstart__tile" href="/επικοινωνία/?s=bath"><span class="qstart__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17v2.5a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z"/><path d="M6.5 12V6.5a2 2 0 0 1 3.8-.9"/><path d="M8 19.5l-1 1.5M16 19.5l1 1.5"/></svg></span><span class="qstart__lbl">Έπιπλο μπάνιου</span><span class="qstart__go" aria-hidden="true">→</span></a></li>
+        <li><a class="qstart__tile" href="/επικοινωνία/?s=doors"><span class="qstart__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16"/><path d="M14.5 12.5h.01"/></svg></span><span class="qstart__lbl">Εσωτερικές πόρτες</span><span class="qstart__go" aria-hidden="true">→</span></a></li>
+        <li><a class="qstart__tile" href="/επικοινωνία/?s=special"><span class="qstart__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5M7 14l1.5 1.5M9.5 11.5L11 13"/></svg></span><span class="qstart__lbl">Ειδική κατασκευή</span><span class="qstart__go" aria-hidden="true">→</span></a></li>
+      </ul>
+      <p class="qstart__alt">Προτιμάτε να μιλήσουμε; <a href="tel:+306936815779">Καλέστε 693 681 5779</a></p>
+    </div>
   </section>
 
   <div class="section-gap"></div>
@@ -318,12 +332,12 @@ body{background:#fff;color:#111}
       </article>
 
       <article class="card"><h3>Πόρτες</h3><span class="u"></span>
-        <p><strong>Laminate</strong> ή πρεσσαριστές με <strong>πετούγιες</strong> &amp; κλειδαριές. Επισκευές συρόμενων πορτών κατόπιν ελέγχου.</p>
+        <p><strong>Πολυστρωματικές</strong> ή πρεσσαριστές με <strong>πετούγιες</strong> &amp; κλειδαριές. Επισκευές συρόμενων πορτών κατόπιν ελέγχου.</p>
         <p style="text-align:center;margin:0"><a class="btn" href="https://aggelopouloscarpentry.com/πόρτες-και-κουφώματα/">Δείτε Περισσότερα</a></p>
       </article>
 
       <article class="card" style="grid-column:1/-1"><h3>Ειδικές Κατασκευές</h3><span class="u"></span>
-        <p>TV wall cladding (δρύς/λάκα), ντουλάπι σαλονιού με γυαλί, νησίδες, <strong>κάσα για πατάρι</strong>, custom λύσεις.</p>
+        <p>Επένδυση τοίχου τηλεόρασης (δρύς/λάκα), ντουλάπι σαλονιού με γυαλί, νησίδες, <strong>κάσα για πατάρι</strong>, λύσεις κατά παραγγελία.</p>
         <p style="text-align:center;margin:0"><a class="btn" href="https://aggelopouloscarpentry.com/ειδικές-κατασκευές/">Παραδείγματα</a></p>
       </article>
     </div>
@@ -356,7 +370,7 @@ body{background:#fff;color:#111}
         <p><strong>Δημιουργήθηκε το 1960, από τον Λάμπρο Αγγελόπουλο</strong>, με όραμα την ποιότητα και την αξιοπιστία. Σήμερα εξειδικευόμαστε σε ξυλουργικές λύσεις για ιδιώτες &amp; επιχειρήσεις στο <strong>Περιστέρι</strong> και την ευρύτερη Αθήνα.</p>
       </div>
       <figure class="img">
-        <img width="2648" height="1788" src="https://aggelopoulosmycanva.wordpress.com/wp-content/uploads/2024/03/2-fotor-20240311154959-1.jpg" alt="Ξυλουργείο Aggelopoulos Carpentry – στο εργαστήριο" loading="lazy" decoding="async">
+        <img width="2648" height="1788" src="/assets/img/about-1024.webp" srcset="/assets/img/about-640.webp 640w, /assets/img/about-1024.webp 1024w, /assets/img/about-1600.webp 1600w" sizes="(max-width:900px) 100vw, 520px" alt="Ξυλουργείο Aggelopoulos Carpentry – στο εργαστήριο" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
@@ -379,12 +393,19 @@ body{background:#fff;color:#111}
 
   <div class="section-gap s-tight"></div>
 
-  <!-- ===== REVIEWS (Google only) ===== -->
-  <section class="wrap reviews" id="reviews">
-    <h2 style="text-align:center;font-size:clamp(22px,3.6vw,40px);margin:0 0 4px">Αξιολογήσεις Πελατών</h2>
-    <div class="gwrap">
-      <div id="elfsight-container"><div class="elfsight-app-16816178-446d-4e1b-bbe5-70a5e1481d13" data-elfsight-app-lazy></div></div>
+  <!-- ===== ΑΞΙΟΛΟΓΗΣΕΙΣ GOOGLE (tools/lp_upgrade.py + assets/js/reviews.js · δεδομένα: assets/data/reviews.json) ===== -->
+  <section class="rv" id="reviews" aria-labelledby="rv-title">
+    <div class="rv__box">
+      <div class="rv__head">
+        <div><p class="rv__kicker">Αξιολογήσεις Google</p><h2 id="rv-title">Αξιολογήσεις Πελατών</h2></div>
+        <div class="rv__score"><span class="rv__g"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span class="rv__num" data-rv-rating>5,0</span><span class="rv__stars" role="img" aria-label="5 στα 5 αστέρια"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rv__count"><a href="https://search.google.com/local/reviews?placeid=ChIJB38y0E2joRQRynvneTCej_Y" target="_blank" rel="noopener"><span data-rv-count>7</span> αξιολογήσεις</a></span></div>
+        <a class="rv__write" href="/αξιολόγηση/">Γράψτε αξιολόγηση</a>
+      </div>
+      <div class="rv__viewport"><div class="rv__track" role="list" aria-label="Αξιολογήσεις πελατών"></div></div>
+      <div class="rv__foot"><div class="rv__arrows"><button type="button" class="rv__arrow rv__arrow--prev" aria-label="Προηγούμενες αξιολογήσεις">←</button><button type="button" class="rv__arrow rv__arrow--next" aria-label="Επόμενες αξιολογήσεις">→</button></div></div>
     </div>
+    <dialog class="rv-dlg" aria-label="Φωτογραφία από αξιολόγηση"><img alt="Φωτογραφία πελάτη από αξιολόγηση Google"><div class="rv-dlg__bar"><button type="button" data-rv-nav="-1" aria-label="Προηγούμενη φωτογραφία">←</button><span class="rv-dlg__cap"></span><button type="button" data-rv-nav="1" aria-label="Επόμενη φωτογραφία">→</button><button type="button" class="rv-dlg__close" aria-label="Κλείσιμο">✕</button></div></dialog>
+    <script type="application/json" id="rv-data">{"place":{"name":"Aggelopoulos Carpentry Solutions","placeId":"ChIJB38y0E2joRQRynvneTCej_Y","rating":5.0,"count":7,"mapsUrl":"https://maps.google.com/?cid=17766592986040728522","reviewsUrl":"https://search.google.com/local/reviews?placeid=ChIJB38y0E2joRQRynvneTCej_Y","writeUrl":"https://search.google.com/local/writereview?placeid=ChIJB38y0E2joRQRynvneTCej_Y"},"reviews":[{"id":"Ci9DQUlRQUNvZENodHljRjlvT21kWU4xWmFObXhZVmpBNVgyc3plVnBVTTI5d1JtYxAB","name":"Artemios Kafouros","avatar":"https://lh3.googleusercontent.com/a-/ALV-UjXrMXMMPMtihsEAqU8sGnqhMEskZnI6uYSJpfRkmsH_0L8f0-qj","profile":"https://www.google.com/maps/contrib/110836864181655359887/reviews","localGuide":true,"rating":5,"date":"2026-10-29","approx":true,"text":"Εξαιρετική συνεργασία με τον Βασίλη! Πολύ καλός τεχνίτης, με προσοχή στη λεπτομέρεια, επαγγελματισμό και πραγματικό ενδιαφέρον για το τελικό αποτέλεσμα. Δίνει λύσεις, προσέχει την ποιότητα της κατασκευής και αντιμετωπίζει τη δουλειά του με υπευθυνότητα. Τον συστήνω ανεπιφύλακτα για κατασκευή και τοποθέτηση κουζίνας!","photos":["https://lh3.googleusercontent.com/grass-cs/AABkmLcYeL5GfmnfoQqFo9peXQ7eR7zB8NUGsjJ1Z7Fdws3XGuULQI_PhIWvT-138hbkmyAFP3SSAeubg91GMSC4I1jUepEey6gfwfJqznyGz5bqhsfaafLXRnHsAe3OhtO18TtLMTu1Hwh5JIdM","https://lh3.googleusercontent.com/grass-cs/AABkmLccna0UFKgXfvDmZBRa2PfR8bcN4kv0iTBcm2GHL7SrFEIoAk_qmkNyhGT5bYsgFOPJdmtAagMdandL4xzjVr-RWPYGS7ltAc5-lPKoPO_dAtntpID5ch5NY1oOny6ezXQi4fgMyeBFrcTg"]},{"id":"Ci9DQUlRQUNvZENodHljRjlvT25KaVZVTnRRbEo1VFdOUFlWZDJOVnBuWWsxS1QyYxAB","name":"GEORGIOS-CHRISTOS RALLIS","avatar":"https://lh3.googleusercontent.com/a-/ALV-UjUrrZK4Em2JTeSv3RrQ9Htwcc48T8NVa5eccCsO8ACSClxLqdVz","profile":"https://www.google.com/maps/contrib/110583495729556750407/reviews","localGuide":false,"rating":5,"date":"2026-07-29","approx":true,"text":"Πρόσφατα μετακόμισα στην Αθήνα και συγκεκριμένα στο Περιστέρι. Στην προσπάθειά μου να επιπλωσω το σπίτι μου έψαχνα μια ποιοτική και όσο πιο δυνατόν οικονομική λύση. Η πρόταση που είχα ήταν για την συγκεκριμένη επιχείρηση από ντόπιους.Η πρώτη επαφή μου ήταν πολύ καλή και αμέσως κατάλαβα ότι μιλάω με ανθρώπους που είναι επαγγελματίες και κάνουν καλή δουλειά. Με σωστή καθοδήγηση ήρθαν στον χώρο μου μέτρησαν μου έδωσαν και παραπάνω λύσεις. Έτσι μέσα σε πολύ μικρό χρονικό διάστημα ήρθαν και τοποθέτησαν μια ντουλάπα με πέντε φύλλα γρήγορα και ποιοτικά. Η ξυλεία ήταν άριστη και απολύτως ανθεκτική και οι άνθρωποι ευγενεστατοι, ανταποκρίθηκαν αμεσότητα και έμεινα 100% ικανοποιημένος. Εάν θέλετε και σεις μια πόλη καλή λύση για έπιπλα και όχι μόνο μπορείτε να το ψάξετε το συγκεκριμένο κατάστημα στο Περιστέρι να επικοινωνήσετε με τους ανθρώπους να πείτε τι θέλετε και είμαι σίγουρος ότι θα έχετε ένα εξαιρετικό αποτέλεσμα. Στα επιπλέον θετικά είναι ότι εξυπηρετούν ολόκληρη την Αττική εκμεταλλευτείτε το και είμαι σίγουρος ότι δε θα χάσετε","photos":["https://lh3.googleusercontent.com/grass-cs/AABkmLekTKXWdm4QGRX-YMGSxwiy2-YZ6oywwihn5HoGbFBwDNgs7R9Way2N_JlVM4AZsUd_RJtn7DTYfokYKFyfstUpYHUj0XGMKju23cosya8bQKmY-b5J1YnLqxp8Pwbh6iv4Kgr8fy5cYwIZ"]},{"id":"Ci9DQUlRQUNvZENodHljRjlvT2tWM1pIaFJabVZTT1dGeVpUSjNkVGt4VXpZeFJYYxAB","name":"Olga Kournouti","avatar":"https://lh3.googleusercontent.com/a/ACg8ocKtUt_dHcLccpBssc-tHjYk-9ZcIjClIyjSSFEfFcbPWqRzRw","profile":"https://www.google.com/maps/contrib/118297092652385169598/reviews","localGuide":false,"rating":5,"date":"2026-07-29","approx":true,"text":"Απλή λιτή και απέριττη έγινε η ντουλάπα και η παπουτσοθηκη.Και οποιο απρόβλεπτο πρόβλημα προέκυψε ο σωστός επαγγελματίας με τεράστια πείρα το έλυσε ...ευχαριστώ τον κύριο Βασίλη και τον γιο του...","photos":["https://lh3.googleusercontent.com/grass-cs/AABkmLe33EHOUeIeP2ox869oE3MCg6tcQP1ZkCiSgL0Kp3KDqDEidC6yiMrr6NZLFTHkOXDXLnnxWyLEReo2VXAeHy4pyOKAxjGMTSa3ZPm6YFZCaPjStPMrS91l-sL3omfjF8Hhj3fjGbDYQg8","https://lh3.googleusercontent.com/grass-cs/AABkmLcLc4vK5Nd76Cv827U2VXZw0O5oC8YawchrRuNkmQ-EALWeO04dQscFE7a8HVt0a-rJe93Qs49vWdOiDuwNARVhlkBmK4QPTKIGVwnmPTWxkhQm0UXHM32xhhL5IfeVWOooffdmysd9cxQ","https://lh3.googleusercontent.com/grass-cs/AABkmLf5M8GzCWoHSTQcKbOdtN171nBLSFe8nKwnT3YtMmTKfP_dpONkX32V3VrfdZPkxh-Q1YptSRW4gxz9sUBM_xbXzkIeDxuKxOFC3q2QEu9UkJDNnG90SX3rOvlE4okERWhPVPVqvUU6dqtH"]},{"id":"Ci9DQUlRQUNvZENodHljRjlvT21oNldFVlFXRWhhT1Y5YVkyRkRVSHBZUkVWaFkwRRAB","name":"Mkgt7axe","avatar":"https://lh3.googleusercontent.com/a-/ALV-UjWfDzXPagpHyIxiXEu2at1eXU4vyLAAPLItH0ck3pz-XcgzeKo","profile":"https://www.google.com/maps/contrib/113938765954640455010/reviews","localGuide":false,"rating":5,"date":"2025-11-29","approx":true,"text":"Οι ντουλάπες που έφτιαξαν είναι φτιαγμένες προσεγμένα, μοντέρνες και πολύ πρακτικές. Όλα είναι μελετημένα: τα ράφια, τα συρτάρια, οι κρεμάστρες - κάθε χώρος αξιοποιείται σωστά. Τα υλικά φαίνονται ποιοτικά και η κατασκευή είναι αρκετά γερή.\n\nΤο έπιπλο είναι κομψό και λειτουργικό . Οι πόρτες και τα συρτάρια ανοίγουν/ κλείνουν ομαλά, και το φινίρισμα δείχνει οτι το έχουν προσέξει και πλάσει κομμάτι κομμάτι με επαγγελματισμό.\n\nΠολύ καλή συνεργασία, άμεση εξυπηρέτηση και σοβαρότητα από την αρχή μέχρι το τέλος!","photos":["https://lh3.googleusercontent.com/grass-cs/AABkmLdbCViV_2FUCKEciULTPhhksRSYvVchr9gQ1JnSJRUfZtjhpWrgLtqs8xsQiDY3oWoq8BvYfVvFjs_Q1KpB4LBkbNG7tCNeS8S1SybQvIkNScmZoCGbEi1iqoaQIp-LY9rbN2XlPp6QFbsM","https://lh3.googleusercontent.com/grass-cs/AABkmLflneIuyL7q5Bqfu15N2weDFkDZ2Iz8FmHyy0v9pqv6AoFQyLiYdZ9lwqAJwpjEpYwNzMHDKbnffJoeea0N5QvHl84bKG6E1XkEDGTaOLQ45RT_qC9uhmqBnnLEejLQBQDW-xcKA71r5eHA"]},{"id":"ChZDSUhNMG9nS0VJQ0FnSUREc3BpZlZ3EAE","name":"Angeliki k","avatar":"https://lh3.googleusercontent.com/a/ACg8ocLui8ShXlYKKsTfymUNw1Lr-_0-LSFHlXJYjexjfj9WXutYaA","profile":"https://www.google.com/maps/contrib/104752613258160673033/reviews","localGuide":false,"rating":5,"date":"2024-11-29","approx":true,"text":"Μείναμε πολύ ευχαριστημένοι από τις ντουλάπες που μας έφτιαξε! Ήταν πολύ συνεργάσιμος και εξυπηρετικός","photos":["https://lh3.googleusercontent.com/grass-cs/AABkmLcXVtvYWpCX3jwU3No7blnoyNP16Z91P0OYBAlxkebXXXwBid2vV9c-X79LDb5hpe9b7xdTBa8i6zRj5wC56kiAYytZ0afTXVbwwbNh9APTheN7S5332F7Z6st97ep3QWQfkmomYg","https://lh3.googleusercontent.com/grass-cs/AABkmLeVT5QocIbbTk4U6AckzIR88PCS2yKHUFX9SuPumrbJ4NhJURTH2Uu0A0GmYy_7COaUOmdMTDAJS_VAquWDCH2Nha8Ja-b6kyRkH2_vhBaKYy0gggQmieFfFvy5bM7VExPXQ0vf","https://lh3.googleusercontent.com/grass-cs/AABkmLdOsDcQITZ2Gk9_fo3yOwczs6rdJRPquA8_f63ZckfRx2HUprLUylb2Gfwp_Epunph0v8Kg3k5Yh5CtzR5GYf_h5fjbkPdtvOKOFOX7b7aw3yCfNFd6h6TwiVnzicaZCmCJ1TMv"]},{"id":"ChZDSUhNMG9nS0VJQ0FnSUM5ekx1TklnEAE","name":"Stefanos_K","avatar":"https://lh3.googleusercontent.com/a-/ALV-UjVZ5ZvJuhLqDBFKp61oEL0FOI_9bdOwFwSLlXscP78K4LntXMsjvQ","profile":"https://www.google.com/maps/contrib/102834196946844544218/reviews","localGuide":true,"rating":5,"date":"2024-11-29","approx":true,"text":"Άριστη εξυπηρέτηση!! Τον συνιστώ ανεπιφύλακτα","photos":[]},{"id":"ChdDSUhNMG9nS0VJQ0FnSUNmNmYzTTRRRRAB","name":"Myrto Giareni","avatar":"https://lh3.googleusercontent.com/a-/ALV-UjUSyQKOO-w3Ho-MO2I_4YuIAl6LUCgzdFW8LnAWr7TdUPUZvQP_Ug","profile":"https://www.google.com/maps/contrib/110604294733078922264/reviews","localGuide":false,"rating":5,"date":"2025-11-29","approx":true,"text":"","photos":[]}]}</script>
   </section>
 
   <div class="section-gap"></div>
@@ -393,7 +414,7 @@ body{background:#fff;color:#111}
   <section class="wrap contact" id="shop">
     <div class="grid">
       <figure style="margin:0">
-        <img width="1771" height="1328" src="https://aggelopoulosmycanva.wordpress.com/wp-content/uploads/2024/03/20240302_123455.jpg" alt="Το εργαστήριο Aggelopoulos Carpentry" style="width:100%;height:auto;display:block;border-radius:16px" loading="lazy" decoding="async">
+        <img width="1771" height="1328" src="/assets/img/workshop-1024.webp" srcset="/assets/img/workshop-640.webp 640w, /assets/img/workshop-1024.webp 1024w, /assets/img/workshop-1600.webp 1600w" sizes="(max-width:900px) 100vw, 600px" alt="Το εργαστήριο Aggelopoulos Carpentry" style="width:100%;height:auto;display:block;border-radius:16px" loading="lazy" decoding="async">
       </figure>
       <div style="display:grid;gap:16px">
         <div class="card"><h3>Τοποθεσία</h3>
@@ -401,7 +422,7 @@ body{background:#fff;color:#111}
         </div>
         <div class="card"><h3>Στοιχεία Επικοινωνίας</h3>
           <p><a href="mailto:info@aggelopouloscarpentry.com">info@aggelopouloscarpentry.com</a></p>
-          <p><a href="tel:+306936815779">(+30) 693 6815 779</a></p>
+          <p><a href="tel:+306936815779">693 681 5779</a></p>
         </div>
       </div>
     </div>
@@ -433,7 +454,7 @@ body{background:#fff;color:#111}
         <strong>Επικοινωνία</strong>
         <p class="muted" style="margin:6px 0 10px">
           Χρυσάνθου 58, Περιστέρι, 12136<br>
-          <a href="tel:+306936815779">(+30) 693 6815 779</a><br>
+          <a href="tel:+306936815779">693 681 5779</a><br>
           <a href="mailto:info@aggelopouloscarpentry.com">info@aggelopouloscarpentry.com</a>
         </p>
         <a class="btn" href="https://aggelopouloscarpentry.com/επικοινωνία/">Ζητήστε Δωρεάν Μέτρηση</a>
@@ -442,6 +463,7 @@ body{background:#fff;color:#111}
     <div class="wrap bottom">
       <span class="year">© Aggelopoulos Carpentry 2026</span>
       <span class="tag">Φτιαγμένο με μεράκι από την <a class="credit" href="https://horizonwebstudio.online" target="_blank" rel="noopener">Horizon Web Studio</a></span>
+      <span class="tag"><a href="/πολιτική-απορρήτου/">Πολιτική απορρήτου</a></span>
       <span class="tag"><button type="button" class="cc-footer-link" data-cc-open>Ρυθμίσεις cookies</button></span>
     </div>
   </footer>
@@ -464,20 +486,6 @@ body{background:#fff;color:#111}
   });
 })();
 
-/* ===== Lazy-load Elfsight ===== */
-(function(){
-  var ph=document.getElementById('elfsight-container'); if(!ph) return;
-  var loaded=false;
-  function load(){ if(loaded) return; loaded=true;
-    setTimeout(function(){ if(!ph.querySelector('[class*="eapps"],[class*="es-"]')) ph.style.minHeight='0'; },12000); /* αν δεν φορτώσει το widget, μάζεψε τον δεσμευμένο χώρο */
-    var s=document.createElement('script'); s.src='https://elfsightcdn.com/platform.js';
-    s.async=true; s.defer=true; document.body.appendChild(s);
-  }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ load(); io.disconnect(); }})},{rootMargin:'200px'});
-    io.observe(ph);
-  }else{ setTimeout(load,1200); }
-})();
 </script>
 
 <!-- ===== JSON-LD ===== -->
@@ -498,7 +506,7 @@ body{background:#fff;color:#111}
   "name": "Aggelopoulos Carpentry",
   "url": "https://aggelopouloscarpentry.com/",
   "image": "https://aggelopouloscarpentry.com/assets/hero/aggelopoulos-carpentry-hero.webp",
-  "logo": "https://aggelopoulosmycanva.wordpress.com/wp-content/uploads/2024/03/aggelopoulos-carpentry-logo-hd.png",
+  "logo": "https://aggelopouloscarpentry.com/assets/img/logo-hd.png",
   "telephone": "+30 693 681 5779",
   "address": {
     "@type": "PostalAddress",
@@ -638,3 +646,6 @@ body{background:#fff;color:#111}
   }
 }
 </script>
+<script src="/assets/js/reviews.js?v=20261130b" defer></script>
+</body>
+</html>

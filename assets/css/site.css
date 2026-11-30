@@ -1,0 +1,279 @@
+/* ===== Κοινό για όλες τις σελίδες: γραμματοσειρά, hero ως <img>, κουμπιά κλήσης, «Δουλειές μας», mobile μπάρα κλήσης =====
+   Φορτώνεται μετά τα inline <style> κάθε σελίδας. Τα σημεία ενσωμάτωσης τα βάζει το tools/lp_upgrade.py. */
+
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.01em}
+
+/* --- Hero: η φωτογραφία είναι πραγματικό <img> (ανακαλύπτεται αμέσως, fetchpriority=high) αντί για CSS background --- */
+.hero.has-img{overflow:hidden;isolation:isolate}
+.hero.has-img .hero__bg{position:absolute;inset:0;z-index:0;display:block}
+.hero.has-img .hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block}
+.hero.has-img .inner{position:relative;z-index:1;--hero-img:none}
+
+/* --- Κουμπιά στο hero --- */
+.hero-cta{box-sizing:border-box;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px auto 0}
+.hcta{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.hcta svg{width:19px;height:19px;flex:0 0 auto}
+.hcta--call{background:#c9a46a;color:#22190f !important;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.hcta--call:hover{background:#d8b77f;transform:translateY(-2px)}
+.hcta--ghost{background:rgba(255,255,255,.1);color:#fff !important;border:1.5px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.hcta--ghost:hover{background:rgba(255,255,255,.18)}
+.hcta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-hours{margin:12px auto 0 !important;font-size:13.5px !important;line-height:1.45 !important;color:rgba(255,255,255,.86)}
+@media (max-width:520px){
+  .hero-cta{flex-direction:column;align-items:stretch;width:100%;max-width:340px;gap:8px;margin-top:14px}
+  .hcta{width:100%;min-height:48px;padding:11px 18px;font-size:15.5px}
+}
+
+/* --- Κουμπί κλήσης στη μπάρα μενού (κινητό/tablet, δίπλα στο burger) --- */
+.sn__tel{display:none}
+@media (max-width:959px){
+  .sn__tel{display:inline-flex;align-items:center;gap:7px;margin-left:auto;height:40px;padding:0 14px;border-radius:999px;background:#c9a46a;color:#22190f;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;white-space:nowrap}
+  .sn__tel svg{width:16px;height:16px}
+  .sn__tel + .sn__burger{margin-left:10px}
+}
+@media (max-width:359px){.sn__tel span{display:none}.sn__tel{padding:0 12px}}
+
+/* --- «Δουλειές μας»: πραγματικές φωτογραφίες αμέσως κάτω από το hero --- */
+.works{max-width:1180px;margin:0 auto;padding:34px 16px 6px}
+.works__head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.works__head h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;color:#111}
+.works__head p{margin:4px 0 0;color:#6b6b6b;font-size:15px}
+.works__all{flex:0 0 auto;font-weight:700;color:#5D4E37 !important;text-decoration:underline !important;text-underline-offset:3px;white-space:nowrap}
+.works__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.works__item{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#ece9e4;aspect-ratio:4/3}
+.works__item > a,.works__item > button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit}
+.works__item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.works__item:hover img{transform:scale(1.04)}
+.works__cap{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.66));color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-align:left;pointer-events:none}
+.works__cap > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.works__item :focus-visible{outline:3px solid #c9a46a;outline-offset:-3px}
+@media (max-width:820px){
+  .works{padding:26px 0 4px}
+  .works__head{padding:0 14px;flex-direction:column;align-items:flex-start}
+  .works__list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:14px;gap:10px;padding:0 14px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .works__list::-webkit-scrollbar{display:none}
+  .works__item{flex:0 0 72%;scroll-snap-align:start}
+}
+/* Αρχική: μία δουλειά ανά κατηγορία → 5 κάθετες κάρτες σε μία σειρά */
+@media (min-width:1024px){
+  .works--cats .works__list{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .works--cats .works__item{aspect-ratio:4/5}
+  .works--cats .works__cap{padding:34px 12px 12px;font-size:13.5px}
+}
+@media (min-width:821px) and (max-width:1023px){ /* tablet: 5 στενές κάρτες δεν χωράνε → οριζόντια κύλιση, ~3 ορατές */
+  .works--cats .works__list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;scrollbar-width:none}
+  .works--cats .works__list::-webkit-scrollbar{display:none}
+  .works--cats .works__item{flex:0 0 31%;scroll-snap-align:start;aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){.works__item img,.hcta{transition:none}}
+
+/* --- Σταθερή μπάρα κλήσης στο κινητό (στοιχείο: /assets/js/call-tracker.js) --- */
+.m-callbar{display:none}
+@media (max-width:768px){
+  .m-callbar{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:900;min-height:54px;padding:12px 20px;border-radius:999px;background:#5D4E37;color:#fff !important;font:700 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .25s ease,opacity .25s ease}
+  .m-callbar svg{width:20px;height:20px;flex:0 0 auto}
+  .m-callbar.is-off{transform:translateY(140%);opacity:0;pointer-events:none}
+  body.has-callbar{padding-bottom:calc(76px + env(safe-area-inset-bottom))} /* 54px μπάρα + 10px απόσταση + 12px αέρας */
+  body:has(.tour.is-fs) .m-callbar,body:has(.tour-ov.is-open) .m-callbar,body:has(.tour-fz) .m-callbar,body.aggl-modal-open .m-callbar{display:none}
+}
+
+/* --- Gallery: η μικρογραφία είναι <img> (lazy) --- */
+.g-item img.img{width:100%;height:100%;object-fit:cover;display:block}
+.works__cap small{display:block;margin-bottom:3px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#e9d3a6}
+
+/* --- Ταχύτητα: ο browser δεν σχεδιάζει τις ενότητες εκτός οθόνης μέχρι να πλησιάσουν (κουζίνα: TBT 3,7 s -> ~0,2-1 s στο Lighthouse).
+   ΟΧΙ στο .tour (360°) ούτε σε στοιχεία με position:fixed μέσα τους: το content-visibility τα περιορίζει στο κουτί τους. */
+.cs > .cs-intro,.cs > .cs-story,.cs > .cs-block,.cs > .cs-cta,.faq-accordion,.related-links,.footer,#gallery,#before-after{content-visibility:auto;contain-intrinsic-size:auto 900px}
+html.cv-off :is(.cs > .cs-intro,.cs > .cs-story,.cs > .cs-block,.cs > .cs-cta,.faq-accordion,.related-links,.footer,#gallery,#before-after){content-visibility:visible} /* αργή κύλιση «Όλες οι φωτογραφίες» (gallery.js) */
+
+/* --- Αρχική: αφετηρία ερωτηματολογίου (tools/lp_upgrade.py → .qstart) --- */
+.qstart{max-width:1180px;margin:0 auto;padding:30px 16px 8px}
+.qstart__card{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:22px 34px;align-items:center;padding:30px 32px;border-radius:22px;background:#f6f2eb;border:1px solid #e7dfd2}
+.qstart__kicker{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a6a3c}
+.qstart__head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.15;color:#1d170f}
+.qstart__head p{margin:8px 0 0;color:#5f564a;font-size:15.5px;line-height:1.55}
+.qstart__tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.qstart__tile{box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:100%;min-height:112px;padding:16px 14px;border-radius:16px;background:#fff;border:1.5px solid #e2d8c8;color:#1d170f !important;text-decoration:none;font-weight:700;font-size:15px;line-height:1.25;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.qstart__tile:hover{border-color:#c9a46a;box-shadow:0 10px 24px rgba(44,36,24,.10);transform:translateY(-2px)}
+.qstart__tile:focus-visible{outline:3px solid #c9a46a;outline-offset:2px}
+.qstart__ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#2c2418;color:#e9d3a6}
+.qstart__ico svg{width:22px;height:22px}
+.qstart__go{position:absolute;right:12px;bottom:12px;color:#8a6a3c;font-size:17px}
+.qstart__alt{grid-column:1/-1;margin:0;color:#5f564a;font-size:14.5px}
+.qstart__alt a{color:#5D4E37 !important;font-weight:700;text-decoration:underline !important;text-underline-offset:3px}
+@media (max-width:960px){.qstart__card{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .qstart{padding:22px 12px 4px}
+  .qstart__card{padding:22px 16px;border-radius:18px;gap:16px}
+  .qstart__tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .qstart__tiles li:last-child{grid-column:1/-1}
+  .qstart__tile{min-height:0;flex-direction:row;align-items:center;padding:12px;font-size:14.5px}
+  .qstart__ico{width:34px;height:34px;flex:0 0 auto}
+  .qstart__go{position:static;margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.qstart__tile{transition:none}}
+
+/* --- Αρχική: αξιολογήσεις Google (assets/js/reviews.js, δεδομένα στο #rv-data) --- */
+.rv{max-width:1180px;margin:0 auto;padding:30px 16px 8px}
+.rv__box{box-sizing:border-box;padding:30px 32px 26px;border-radius:22px;background:#f6f2eb;border:1px solid #e7dfd2}
+.rv__head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin-bottom:20px}
+.rv__kicker{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a6a3c}
+.rv__head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.15;color:#1d170f}
+.rv__score{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rv__g{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #e2d8c8}
+.rv__g svg{width:21px;height:21px}
+.rv__num{font-size:30px;font-weight:800;line-height:1;color:#1d170f}
+.rv__stars,.rv-card__stars{display:inline-flex;gap:2px;color:#e2a53b}
+.rv__stars svg{width:20px;height:20px}
+.rv__count{color:#5f564a;font-size:14.5px}
+.rv__count a{color:inherit !important;text-decoration:underline !important;text-underline-offset:3px}
+.rv__write{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid #c9a46a;color:#5D4E37 !important;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background-color .18s ease}
+.rv__write:hover{background:#fbf6ec}
+.rv__write:focus-visible,.rv__arrow:focus-visible,.rv-card button:focus-visible,.rv-card a:focus-visible{outline:3px solid #c9a46a;outline-offset:2px}
+.rv__viewport{position:relative}
+.rv__track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rv__track::-webkit-scrollbar{display:none}
+.rv__track:empty{min-height:300px} /* χώρος μέχρι να σχεδιάσει το reviews.js (CLS) */
+.rv-card{box-sizing:border-box;flex:0 0 calc((100% - 32px) / 3);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;padding:20px 20px 18px;border-radius:18px;background:#fff;border:1px solid #e2d8c8;box-shadow:0 6px 18px rgba(44,36,24,.05)}
+.rv-card__top{display:flex;align-items:center;gap:12px}
+.rv-card__av{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2c2418;color:#e9d3a6;font-weight:800;font-size:18px}
+.rv-card__av{position:relative}
+.rv-card__av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s ease}
+.rv-card__av.has-img img{opacity:1}
+.rv-card__who{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.rv-card__name{font-weight:800;font-size:15.5px;line-height:1.25;color:#1d170f !important;text-decoration:none !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.rv-card__name:hover{text-decoration:underline !important;text-underline-offset:3px}
+.rv-card__meta{font-size:13px;color:#7a7064}
+.rv-card__g{flex:0 0 auto;width:20px;height:20px}
+.rv-card__g svg{width:20px;height:20px;display:block}
+.rv-card__stars svg{width:17px;height:17px}
+.rv-card__text{margin:0;color:#3b342b;font-size:15px;line-height:1.6;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rv-card.is-open .rv-card__text{display:block;-webkit-line-clamp:unset;overflow:visible}
+.rv-card__text--none{color:#7a7064;font-style:italic}
+.rv-card__more{align-self:flex-start;margin:-4px 0 0;padding:4px 0;border:0;background:none;color:#5D4E37;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rv-card__photos{list-style:none;margin:auto 0 0;padding:4px 0 0;display:flex;gap:8px}
+.rv-card__photos button{display:block;width:76px;height:76px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#ece9e4;cursor:zoom-in}
+.rv-card__photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.rv-card__photos button:hover img{transform:scale(1.06)}
+.rv__foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px}
+.rv__arrows{display:flex;gap:8px}
+.rv__arrow{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid #d9ccb6;background:#fff;color:#5D4E37;font-size:18px;cursor:pointer;transition:background-color .18s ease,opacity .18s ease}
+.rv__arrow:hover:not(:disabled){background:#fbf6ec}
+.rv__arrow:disabled{opacity:.35;cursor:default}
+.rv--fits .rv__foot{display:none}
+.rv-dlg{padding:0;border:0;border-radius:16px;background:#111;max-width:min(92vw,1100px);max-height:90vh;overflow:visible}
+.rv-dlg::backdrop{background:rgba(15,12,8,.82)}
+.rv-dlg img{display:block;max-width:min(92vw,1100px);max-height:calc(90vh - 44px);width:auto;height:auto;border-radius:16px 16px 0 0;margin:0 auto}
+.rv-dlg__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;color:#eee;font-size:14px}
+.rv-dlg__bar button{min-width:40px;height:32px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16px;cursor:pointer}
+.rv-dlg.is-single [data-rv-nav]{visibility:hidden}
+@media (max-width:960px){.rv-card{flex-basis:calc((100% - 16px) / 2)}}
+@media (max-width:620px){
+  .rv{padding:22px 0 4px}
+  .rv__box{padding:22px 0 18px;border-radius:0;border-left:0;border-right:0}
+  .rv__head{padding:0 16px;margin-bottom:14px}
+  .rv__track{padding:2px 16px 12px;scroll-padding-inline:16px;gap:12px}
+  .rv-card{flex-basis:86%;padding:18px 16px 16px}
+  .rv__foot{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rv-card__photos img,.rv__write,.rv__arrow{transition:none}}
+
+/* ===== Ενιαίο design (consistency pass 2026-11-29) =====
+   Μπαίνει ΣΤΟ ΤΕΛΟΣ του /assets/css/site.css. Το site.css φορτώνεται μετά τα inline <style> των σελίδων,
+   αλλά ΠΡΙΝ από nav.css (στο body) και questionnaire.css -> εκεί χρειάζεται μεγαλύτερη εξειδίκευση
+   (.sn .x, .qz-page .x, διπλή κλάση .x.x). Δεν αγγίζει HTML. */
+
+/* --- 0. Tokens --- */
+:root{
+  --c-text:#111;--c-ink:#1d170f;--c-muted:#6b6257;
+  --c-brand:#5D4E37;--c-brand-h:#4a3e2b;
+  --c-gold:#c9a46a;--c-gold-h:#d8b77f;--c-on-gold:#22190f;--c-gold-ink:#8a6a3c;--c-gold-soft:#e9d3a6;
+  --c-dark:#2c2418;--c-dark-2:#3a2f1f;--c-night:#14100a;
+  --c-cream:#f6f2eb;--c-line:#e4dbcd;--c-line-2:#d5c8b4;--c-err:#a4161a;
+  --r-sm:12px;--r-md:16px;--r-lg:22px;--r-pill:999px;
+  --sh-1:0 1px 2px rgba(44,36,24,.05),0 4px 14px rgba(44,36,24,.06);
+  --sh-2:0 1px 2px rgba(44,36,24,.05),0 22px 50px -24px rgba(44,36,24,.32);
+  --fs-h1:clamp(28px,3.6vw,48px);--fs-h2:clamp(24px,3vw,36px);--fs-h3:clamp(18px,1.6vw,20px);
+  --space-section:64px;--space-tight:24px;--gutter:16px;--container:1100px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (max-width:820px){:root{--space-section:44px;--space-tight:20px}}
+
+/* --- 1. Βάρη: system-ui σε Windows/Android δεν έχει 800 -> αποδίδεται ως Black (900). Ανώτατο 700 παντού. --- */
+.sn .sn__cta,.sn .sn__call,.aggl .step h3,.aggl .num,.footer .brand,.footer .nav-box .box-title,
+.faq-accordion .faq-q,.cs-btn,.tour__go,.g-item .new,#contact label:not(.ph-drop),#contact .btn,
+.works__cap small,.qstart__kicker,.rv__kicker,.rv__num,.rv-card__name,.rv-card__av{font-weight:700}
+.qz-page :is(.qz-hero h1,.qz-hero__eyebrow,.qz-step__h,.qz-legend,.qz-opts--cards .qz-opt__l,.qz-btn,.qz-acard__t,.qz-acard__tel,.qz-prog__count,.qz-badge,.qz-sumline__t,.qz-errsum__t,.qz-pop__t,.qz-drop__t){font-weight:700}
+.qz-page .footer .brand.brand,.qz-page .footer .nav-box .box-title.box-title{font-weight:700}
+
+/* --- 2. Κλίμακα τίτλων + διάστιχο κειμένου --- */
+.hero h1,.qz-page .qz-hero h1{font-size:var(--fs-h1);line-height:1.15;font-weight:700;text-wrap:balance}
+.aggl h2:not(.cs-title),.works__head h2,.qstart__head h2{font-size:var(--fs-h2) !important;line-height:1.2;font-weight:700;text-wrap:balance} /* !important: η αρχική έχει inline style="font-size:..." */
+.aggl :is(.card,.step) h3,body:has(#contact) .card h3{font-size:var(--fs-h3);line-height:1.3}
+.aggl .wrap p,.aggl .wrap li,.works__head p{line-height:1.6}
+
+/* --- 3. Ρυθμός ενοτήτων --- */
+.section-gap{height:var(--space-section)}
+.section-gap.s-tight{height:var(--space-tight)}
+.footer{margin-top:var(--space-section)}
+.section-gap + .footer{margin-top:0}
+
+/* --- 4. Ένα πλάτος περιεχομένου (1100) + ένα περιθώριο (16px) --- */
+.works,.qstart,.rv{max-width:var(--container)}
+body:has(#contact) > :is(section.wrap.hero,main.wrap),.qz-page .qz-wrap{max-width:calc(var(--container) + 2*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
+.footer.footer .wrap.wrap{max-width:var(--container);box-sizing:content-box;padding:28px var(--gutter)}
+@media (max-width:820px){.aggl .wrap{padding-left:var(--gutter);padding-right:var(--gutter)}}
+
+/* --- 5. Κουμπιά: χρυσό = κλήση, καφέ = κύρια ενέργεια σε ανοιχτό φόντο, κρεμ = κύρια σε σκούρο, ghost = δευτερεύουσα σε σκούρο. Πάντα pill, 700. --- */
+.aggl .card .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:var(--r-pill)}
+#contact .btn{min-height:50px;padding:0 24px;font:700 16px/1.2 var(--font)}
+.cs-btn{text-shadow:none}
+@media (max-width:768px){.m-callbar{background:var(--c-gold);color:var(--c-on-gold) !important}}
+.footer .box .btn.btn{width:100%;min-height:48px;padding:12px 18px;border-radius:var(--r-pill);background:var(--c-cream);color:var(--c-night) !important;font-size:15px;font-weight:700;line-height:1.25;text-decoration:none;box-shadow:none}
+.footer .box .btn.btn:hover{background:#fff}
+
+/* --- 6. FAQ: ίδια κάρτα σε αρχική (.acc) και υπηρεσίες (.faq) + το εικονίδιο +/▾ δεν κόβεται πια --- */
+.aggl .acc-item,.faq-accordion .faq-item{border:1px solid rgba(93,78,55,.18);border-radius:var(--r-md);background:#fff;box-shadow:var(--sh-1)}
+.aggl .acc-item + .acc-item,.faq-accordion .faq-item + .faq-item{margin-top:12px}
+.aggl .acc-btn,.faq-accordion .faq-q{box-sizing:border-box;gap:12px;padding:16px 18px;font-weight:700;line-height:1.35}
+.aggl .acc-panel{padding-left:18px;padding-right:18px}
+
+/* --- 7. Σύνδεσμοι μέσα σε κείμενο: καφέ + υπογράμμιση (όπως .qstart__alt / .works__all) --- */
+.related-links a,.aggl > section.wrap p a:not(.btn),body:has(#contact) main a:not(.btn){color:var(--c-brand);font-weight:600;text-decoration:underline;text-decoration-color:rgba(93,78,55,.45);text-underline-offset:3px}
+
+/* --- 8. Footer: ίδιο σε όλες τις σελίδες --- */
+.footer .mini-nav a,.footer .box a:not(.btn){text-decoration:none}
+.footer .mini-nav a:hover,.footer .box a:not(.btn):hover{text-decoration:underline;text-underline-offset:3px}
+.footer.footer .bottom.bottom{display:block;max-width:none;padding:16px var(--gutter);text-align:center}
+@media (max-width:768px){
+  body.has-callbar{padding-bottom:0}
+  body.has-callbar .footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))} /* ο χώρος για τη μπάρα κλήσης παίρνει το χρώμα του footer, όχι λευκή λωρίδα */
+}
+
+/* --- 9. Επικοινωνία: ζεστό φόντο, σκούρο hero όπως το ερωτηματολόγιο, πεδία όπως το ερωτηματολόγιο --- */
+body:has(#contact){background:var(--c-cream)}
+body:has(#contact) > section.wrap.hero{margin-bottom:8px;padding-top:40px;padding-bottom:44px;color:#f3ede3;border-image:linear-gradient(180deg,var(--c-dark) 0%,var(--c-dark-2) 100%) fill 0//0 100vmax}
+body:has(#contact) > section.wrap.hero h1{color:#fff}
+body:has(#contact) > section.wrap.hero .muted{color:rgba(243,237,227,.86)}
+body:has(#contact) .card{border-radius:var(--r-md);border-color:rgba(93,78,55,.12);box-shadow:var(--sh-1)}
+#contact :is(input:not([type=checkbox]):not([type=file]):not([name=_gotcha]),textarea,select){min-height:50px;border:1.5px solid var(--c-line-2);border-radius:var(--r-sm);padding:12px 14px;font-size:16px}
+#contact :is(input,textarea,select):focus{border-color:var(--c-brand);box-shadow:0 0 0 4px rgba(201,164,106,.3)}
+#contact label:not(.ph-drop){font-size:15px;color:#3d3326}
+#contact .consent{background:var(--c-cream);border-color:var(--c-line);border-radius:var(--r-sm)}
+
+/* --- 10. (low) Γωνίες: 12 controls / 16 κάρτες-φωτογραφίες / 22 μεγάλα πάνελ --- */
+.aggl .step,.g-item,.rv-card{border-radius:var(--r-md)}
+.qz-page .qz-card{border-radius:var(--r-lg)}
+.qz-page .qz-acard{border-radius:var(--r-md)}
+
+/* --- 11. (low) Το μενού στοιχίζεται με το περιεχόμενο --- */
+@media (min-width:1101px){.sn .sn__in{max-width:calc(var(--container) + 2*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}}
+@media (max-width:959px){.sn .sn__in{padding-left:var(--gutter);padding-right:var(--gutter)}}
+
+/* --- 12. (med, συντονισμός με όποιον δουλεύει works/qstart) Ίδιο πλάγιο περιθώριο 16px στο κινητό --- */
+@media (max-width:820px){.works__head{padding:0 var(--gutter)}.works__list{padding:0 var(--gutter) 10px;scroll-padding-inline:var(--gutter)}}
+@media (max-width:620px){.qstart{padding-left:var(--gutter);padding-right:var(--gutter)}}
+
+/* ώρες λειτουργίας: κάθε διάστημα μένει σε μία γραμμή */
+.nw{white-space:nowrap}
