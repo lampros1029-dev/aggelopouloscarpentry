@@ -77,16 +77,11 @@
 
   var SECT = {
     services: 'Τι χρειάζεστε', kitchen: 'Κουζίνα', wardrobe: 'Ντουλάπα', bath: 'Έπιπλο μπάνιου', doors: 'Πόρτες',
-    special: 'Ειδική κατασκευή', space: 'Ο χώρος', timing: 'Χρόνος', budget: 'Προϋπολογισμός',
+    special: 'Ειδική κατασκευή', space: 'Ο χώρος', timing: 'Χρόνος',
     material: 'Υλικό για εμάς', measure: 'Μέτρηση', contact: 'Επικοινωνία', review: 'Έλεγχος'
   };
   var DETAIL_SECS = ['kitchen', 'wardrobe', 'bath', 'doors', 'special'];
 
-  // TODO(founder): confirm ranges. Ενδεικτικά διαστήματα ΜΟΝΟ για την ερώτηση· ΔΕΝ είναι τιμές του εργαστηρίου.
-  // Η μόνη θέση όπου ορίζονται. Αν αλλάξουν, ξαναβγάλε και τους πίνακες του QUESTIONNAIRE_DRAFT.md.
-  var BUDGET_RANGES = [
-    ['lt3', 'Έως 3.000 €'], ['3-6', '3.000–6.000 €'], ['6-10', '6.000–10.000 €'], ['10-20', '10.000–20.000 €'], ['gt20', 'Πάνω από 20.000 €']
-  ];
 
   /* ---------- Τα βήματα ----------
      k: cards | chips | text | textarea | area | dims | date | photos | consent
@@ -320,14 +315,6 @@
       { id: 't_date', k: 'date', w: is('t_deadline', 'yes'), l: 'Ημερομηνία' },
       { id: 't_reason', k: 'chips', w: is('t_deadline', 'yes'), l: 'Τι γίνεται τότε;', ol: 'Τι γίνεται;', o: [
         o('move', 'Μετακόμιση / παράδοση ακινήτου'), o('reno_end', 'Τελειώνει η ανακαίνιση'), o('rent', 'Ενοικίαση ή πώληση'), OTHER('Άλλο') ] }
-    ] },
-    { id: 'budget', sec: 'budget', opt: 1, t: 'Προϋπολογισμός', s: 'Δεν είναι τιμή ούτε δέσμευση. Μας βοηθά να σας προτείνουμε λύσεις που σας ταιριάζουν.', q: [
-      { id: 'budget', k: 'chips', l: 'Περίπου πόσα σκέφτεστε να διαθέσετε συνολικά;', sl: 'Προϋπολογισμός',
-        o: BUDGET_RANGES.map(function (r) { return o(r[0], r[1]); }).concat([o('proposal', 'Θέλω πρώτα πρόταση'), { v: 'dk', l: 'Δεν ξέρω', x: 1, dk: 1 }]) },
-      { id: 'budget_flex', k: 'chips', w: function (A) { return !!A.budget && ['proposal', 'dk'].indexOf(A.budget) < 0; }, l: 'Το ποσό είναι…', sl: 'Ευελιξία ποσού', o: [
-        o('fixed', 'Σταθερό όριο'), o('flex', 'Ευέλικτο, αν αξίζει') ] },
-      { id: 'priorities', k: 'chips', m: 1, l: 'Τι μετράει περισσότερο για εσάς;', h: 'Διαλέξτε όσα ισχύουν.', sl: 'Προτεραιότητες', o: [
-        o('quality', 'Ποιότητα υλικών'), o('price', 'Τιμή'), o('time', 'Γρήγορη παράδοση'), o('design', 'Σχέδιο και εμφάνιση'), o('storage', 'Λειτουργικότητα και αποθήκευση') ] }
     ] },
     { id: 'material', sec: 'material', t: 'Υλικό για εμάς', s: 'Φωτογραφίες του χώρου, μια κάτοψη ή ένα σκίτσο μάς δείχνουν πολλά πριν έρθουμε.', q: [
       { id: 'photos', k: 'photos', l: 'Φωτογραφίες, κάτοψη ή σκίτσο', sl: 'Συνημμένα', h: 'Έως 15 εικόνες (JPG, PNG, WebP). Μικραίνουν αυτόματα πριν την αποστολή.' },
@@ -618,15 +605,6 @@
     't_reason:reno_end': 'Τότε τελειώνουν οι υπόλοιπες εργασίες στον χώρο.',
     't_reason:rent': 'Το ακίνητο νοικιάζεται ή πουλιέται και πρέπει να είναι έτοιμο.',
 
-    'budget': 'Τα ποσά είναι μόνο για να καταλάβουμε τι έχετε στο μυαλό σας. Δεν είναι τιμοκατάλογος ούτε δέσμευση.',
-    'budget:proposal': 'Προτιμάτε να δείτε πρώτα μια πρόταση πριν μιλήσετε για ποσά.',
-    'budget_flex:fixed': 'Το ποσό είναι όριο που δεν θέλετε να ξεπεράσετε.',
-    'budget_flex:flex': 'Μπορείτε να ξεπεράσετε λίγο το ποσό για κάτι που αξίζει.',
-    'priorities:quality': 'Σας ενδιαφέρουν πρώτα υλικά και εξαρτήματα που αντέχουν στον χρόνο.',
-    'priorities:price': 'Σας ενδιαφέρει πρώτα το κόστος.',
-    'priorities:time': 'Σας ενδιαφέρει πρώτα να τελειώσει γρήγορα.',
-    'priorities:design': 'Σας ενδιαφέρει πρώτα η εμφάνιση και το σχέδιο.',
-    'priorities:storage': 'Σας ενδιαφέρει πρώτα να χωράνε πολλά και να είναι βολικά στη χρήση.',
 
     'm_later:viber': 'Θα στείλετε φωτογραφίες αργότερα μέσω Viber.',
     'm_later:email': 'Θα στείλετε φωτογραφίες με email στο info@aggelopouloscarpentry.com.',
@@ -1136,7 +1114,6 @@
     var sv = fmt(Q.services); if (sv) parts.push(sv);
     var ar = fmt(Q.p_area); if (ar) parts.push(ar);
     var tw = fmt(Q.t_when); if (tw) parts.push(tw);
-    var bd = fmt(Q.budget); if (bd) parts.push('Προϋπολογισμός: ' + bd);
     var cm = [fmt(Q.c_method), fmt(Q.c_time)].filter(Boolean).join(', '); if (cm) parts.push('Επικοινωνία: ' + cm);
     return parts.join(' · ');
   }
