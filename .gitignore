@@ -28,3 +28,7 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Local PSI tool (tools/psi)
+tools/psi/node_modules/
+tools/psi/reports/

@@ -1,0 +1,17 @@
+{
+  "name": "aggelopoulos-psi-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local reproduction of Google PageSpeed Insights (Lighthouse 13.6.0, PSI settings) + CrUX field data",
+  "type": "module",
+  "scripts": {
+    "mobile": "node psi.mjs --runs 3",
+    "desktop": "node psi.mjs --runs 3 --desktop"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.6.0",
+    "puppeteer-core": "25.19.0"
+  }
+}
