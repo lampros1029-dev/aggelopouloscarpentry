@@ -32,3 +32,6 @@
 .rw-actions .qz-btn{margin-left:0;margin-right:0}
 .rw-change{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.rw-star__ico{transition:none}}
+
+/* QA: ο σύνδεσμος Google στα 1–3★ ως κανονικό κουμπί αφής (≥44px), όχι μικρό inline link */
+.rw-alt a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-left:4px;border:1.5px solid var(--qz-line-2);border-radius:999px;text-decoration:none;background:#fff}

@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "20261130b"
+V = "20261201a"
 URL = "/πολιτική-απορρήτου/"
 LINK = f'<span class="tag"><a href="{URL}">Πολιτική απορρήτου</a></span>'
 COOKIE = '<span class="tag"><button type="button" class="cc-footer-link" data-cc-open>Ρυθμίσεις cookies</button></span>'

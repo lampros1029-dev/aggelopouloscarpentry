@@ -59,7 +59,7 @@
     if(!v){
       v=document.createElement('div');
       v.className='viewer';
-      v.innerHTML='<div class="stage"><div class="full" id="vfull" role="img"></div><div class="vbox" id="vbox"><p class="vcap" id="vcap"></p></div><button class="nav prev" aria-label="Προηγούμενη">‹</button><button class="nav next" aria-label="Επόμενη">›</button></div><div class="controls"><button class="btn" id="vclose">Κλείσιμο</button><span class="hint">Κύλιση ← / →</span></div>';
+      v.innerHTML='<div class="stage"><div class="full" id="vfull" role="img"></div><div class="vbox" id="vbox"><p class="vcap" id="vcap"></p></div><button class="nav prev" aria-label="Προηγούμενη">‹</button><button class="nav next" aria-label="Επόμενη">›</button></div><div class="controls"><button class="btn" id="vclose">Κλείσιμο</button><span class="hint">'+(matchMedia('(pointer:coarse)').matches?'Σύρετε ← / →':'Βελάκια ← / →')+'</span></div>';
       document.body.appendChild(v);
       v.querySelector('#vclose').onclick=close;
       v.addEventListener('click',function(e){ if(e.target===v) close(); });

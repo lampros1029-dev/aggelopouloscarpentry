@@ -25,14 +25,13 @@
     window.open(GOOGLE, '_blank', 'noopener');
   }
   function choose(n, pointer) {
-    var first = rating === 0;
     rating = n; paint(n);
     dl({ event: 'review_rating', rating: n });
     var happy = n >= 4;
     good.hidden = !happy; bad.hidden = happy; sent.hidden = true;
     var panel = happy ? good : bad;
     if (happy && pointer) openGoogle(true);
-    if (first || !happy) {
+    { // πάντα: στο κινητό το κουμπί Google / η φόρμα πρέπει να φαίνονται αμέσως (QA)
       var h = $('h2', panel); if (h) { h.setAttribute('tabindex', '-1'); }
       setTimeout(function () { panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 60);
     }

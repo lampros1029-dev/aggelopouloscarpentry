@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "20261130b"
+V = "20261201a"
 GOOGLE = "https://search.google.com/local/writereview?placeid=ChIJB38y0E2joRQRynvneTCej_Y"
 src = (ROOT / "ερωτηματολόγιο/index.html").read_text(encoding="utf-8")
 

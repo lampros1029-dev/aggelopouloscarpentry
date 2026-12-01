@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TEL = "tel:+306936815779"
 NUM = "693 681 5779"
 HOURS = "Δευτέρα–Παρασκευή 09:00–18:00 · Σάββατο 10:00–14:00"
-V = "20261130b"
+V = "20261201a"
 PHONE_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 '
              '15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 '
              '3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>')
@@ -205,8 +205,11 @@ def upgrade(rel: str, kind: str, html: str, galleries: dict) -> str:
 
     # ενιαίο design (DESIGN_CONSISTENCY_AUDIT §d): μία μορφή τηλεφώνου, ώρες χωρίς σπάσιμο, GTM noscript έξω από <style>
     html = html.replace("(+30) 693 6815 779", NUM).replace("693 6815 779", NUM)
-    html = html.replace(">Δευτέρα–Παρασκευή 09:00–18:00 · Σάββατο 10:00–14:00<",
-                        '>Δευτέρα–Παρασκευή <span class="nw">09:00–18:00</span> · Σάββατο <span class="nw">10:00–14:00</span><')
+    # κάθε «μέρα + ώρες» μένει μαζί (QA: στο κινητό έμενε μόνο «10:00–14:00» σε δική του γραμμή)
+    hours = '>Δευτέρα–Παρασκευή 09:00–18:00 · Σάββατο 10:00–14:00<'
+    hours_nw = '>Δευτέρα–Παρασκευή <span class="nw">09:00–18:00</span> · Σάββατο <span class="nw">10:00–14:00</span><'
+    hours_ok = '><span class="nw">Δευτέρα–Παρασκευή 09:00–18:00</span> · <span class="nw">Σάββατο 10:00–14:00</span><'
+    html = html.replace(hours, hours_ok).replace(hours_nw, hours_ok)
     nos = re.search(r"[ \t]*<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(noscript\) -->[ \t]*\r?\n?", html, re.S)
     if nos and nos.start() < html.find("</head>"):
         block = nos.group(0).strip()
@@ -215,6 +218,16 @@ def upgrade(rel: str, kind: str, html: str, galleries: dict) -> str:
     if kind == "home":  # χρώμα του hero πριν φορτώσει η φωτογραφία: ίδιο με τις σελίδες υπηρεσιών
         html = html.replace(".hero{position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:var(--accent)}",
                             ".hero{position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:#1f1a12}")
+
+    # Ταχύτητα (PSI 2026-12-01): τα CSS που αφορούν μόνο περιεχόμενο κάτω από την πρώτη οθόνη (γκαλερί, showcase,
+    # 360°, FAQ) φορτώνουν χωρίς να μπλοκάρουν τη σχεδίαση (media=print → all). <noscript> για χωρίς JS.
+    for css in ("gallery", "kouzina-showcase", "ntoulapa-tour", "faq"):
+        m = re.search(r'<link rel="stylesheet" href="(/assets/css/' + css + r'\.css(?:\?v=\w+)?)">', html)
+        if m:
+            href = re.sub(r"\?v=\w+$", "", m.group(1)) + f"?v={V}"
+            html = html.replace(m.group(0), f'<link rel="stylesheet" href="{href}" media="print" onload="this.media=\'all\'">'
+                                f'<noscript><link rel="stylesheet" href="{href}"></noscript>', 1)
+        html = re.sub(r'(/assets/css/' + css + r'\.css)\?v=\w+(" media="print")', lambda mm: f"{mm.group(1)}?v={V}{mm.group(2)}", html)
 
     if kind == "contact":
         # κύρια φόρμα: τα πλακίδια της αρχικής στέλνουν ?s=<υπηρεσία> → συμπληρώνεται η αρχή του μηνύματος
